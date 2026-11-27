@@ -1,0 +1,214 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 11-17-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+
+<template>
+    <div class="site">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="ReskuAI Home">
+                <img
+                    src={logoUrl}
+                    alt="ReskuAI — Recover, Rebuild, Thrive"
+                    class="brand-logo"
+                />
+            </a>
+
+            <nav>
+                <a href="#story">THE CHALLENGE</a>
+                <a href="#how">HOW IT WORKS</a>
+                <a href="#recovery">OUR MISSION</a>
+            </nav>
+
+            <a class="navcta" href={supportPageUrl}>
+                GET SUPPORT →
+            </a>
+        </header>
+
+        <main>
+            <section class="hero">
+                <img
+                    class="hero-image"
+                    src={floodImage}
+                    alt="Flooding affecting a modern commercial district"
+                />
+
+                <div class="hero-shade"></div>
+
+                <div class="hero-inner">
+                    <p class="eyebrow">
+                        RESKUAI / BUSINESS RECOVERY INTELLIGENCE
+                    </p>
+
+                    <h1>
+                        DISASTER DOESN'T HAVE TO BE
+                        <em>THE END OF YOUR STORY.</em>
+                    </h1>
+
+                    <p class="hero-desc">
+                        When the unexpected happens, every business
+                        deserves a pathway forward.
+                    </p>
+
+                    <a class="primary" href={supportPageUrl}>
+                        GET RECOVERY SUPPORT →
+                    </a>
+
+                    <div class="hero-foot">
+                        <span>BUILT FOR RESILIENCE</span>
+                        <span>SCROLL TO EXPLORE ↓</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="story" class="statement">
+                <p class="kicker">WHEN EVERYTHING CHANGES</p>
+
+                <h2>
+                    A DISASTER CAN CHANGE EVERYTHING.
+                    <span>
+                        IT DOESN'T HAVE TO DEFINE WHAT COMES NEXT.
+                    </span>
+                </h2>
+
+                <p>
+                    From unexpected flooding to devastating fires,
+                    business disruption can happen anywhere.
+                    Recovery begins with understanding what matters most.
+                </p>
+            </section>
+
+            <section class="story-grid">
+                <article class="story">
+                    <img
+                        src={fireImage}
+                        alt="Fire damage at a contemporary commercial property"
+                        loading="lazy"
+                    />
+
+                    <div class="story-copy">
+                        <span>01 / THE IMPACT</span>
+
+                        <h3>
+                            ONE MOMENT.<br/>
+                            EVERYTHING CHANGES.
+                        </h3>
+                    </div>
+                </article>
+
+                <article class="story">
+                    <img
+                        src={impactImage}
+                        alt="Business owner assessing disaster damage"
+                        loading="lazy"
+                    />
+
+                    <div class="story-copy">
+                        <span>02 / THE HUMAN STORY</span>
+
+                        <h3>
+                            BEHIND EVERY BUSINESS<br/>
+                            IS A STORY WORTH SAVING.
+                        </h3>
+                    </div>
+                </article>
+            </section>
+
+            <section id="how" class="how">
+                <div class="how-heading">
+                    <p class="eyebrow">
+                        A SMARTER PATH TO RECOVERY
+                    </p>
+
+                    <h2>
+                        ASSESS.<br/>
+                        UNDERSTAND.<br/>
+                        <span>MOVE FORWARD.</span>
+                    </h2>
+                </div>
+
+                <div class="steps">
+                    <div>
+                        <span class="number">01 / REPORT</span>
+
+                        <h3>TELL US WHAT HAPPENED.</h3>
+
+                        <p>
+                            Share the impact of the disaster
+                            on your business through a structured assessment.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="number">02 / ASSESS</span>
+
+                        <h3>UNDERSTAND THE IMPACT.</h3>
+
+                        <p>
+                            ReskuAI helps organize recovery needs
+                            and identify priorities through intelligent assessment.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="number">03 / RECOVER</span>
+
+                        <h3>PLAN THE NEXT CHAPTER.</h3>
+
+                        <p>
+                            Build a clearer picture of the support
+                            and actions your business may need to recover.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="recovery" class="recover">
+                <img
+                    src={recoveryImage}
+                    alt="Business owners celebrating a successful reopening"
+                    loading="lazy"
+                />
+
+                <div class="recover-overlay"></div>
+
+                <div class="recover-copy">
+                    <p class="eyebrow">
+                        YOUR NEXT CHAPTER STARTS HERE
+                    </p>
+
+                    <h2>
+                        THE FUTURE<br/>
+                        IS WORTH<br/>
+                        <em>REBUILDING.</em>
+                    </h2>
+
+                    <a class="primary" href={supportPageUrl}>
+                        GET RECOVERY SUPPORT →
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <a class="brand" href="/" aria-label="ReskuAI Home">
+                <img
+                    src={logoUrl}
+                    alt="ReskuAI — Recover, Rebuild, Thrive"
+                    class="brand-logo"
+                />
+            </a>
+
+            <p>
+                Helping businesses navigate disruption and recovery.
+            </p>
+
+            <small>
+                © 2026 RESKUAI. ALL RIGHTS RESERVED.
+            </small>
+        </footer>
+    </div>
+</template>

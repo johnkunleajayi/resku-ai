@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affected_Business__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Affected Business</label>
+    <referenceTo>Resku_Affected_Business__c</referenceTo>
+    <relationshipLabel>Recovery Assessments</relationshipLabel>
+    <relationshipName>RecoveryAssessments</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,407 @@
+
+:host {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #102238;
+}
+
+.site {
+    background: #faf9f6;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.topbar {
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(24px, 6vw, 100px);
+    background: #fff;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 58px;
+    max-width: 245px;
+    object-fit: contain;
+}
+
+.back-link {
+    color: #102238;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 730px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background: #0b2139;
+}
+
+.hero-image,
+.visual-image img,
+.assessment img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 22, 39, .96),
+        rgba(5, 22, 39, .77) 50%,
+        rgba(5, 22, 39, .1)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 100px clamp(24px, 7vw, 110px);
+}
+
+.eyebrow,
+.kicker {
+    color: #f58a22;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .2em;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 900;
+    letter-spacing: -.055em;
+    line-height: 1.04;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 110px);
+    margin: 26px 0;
+}
+
+.hero h1 em,
+.visual-copy h2 em,
+.assessment h2 em {
+    color: #f58a22;
+    font-style: normal;
+}
+
+.hero-description {
+    max-width: 530px;
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+}
+
+.primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding: 19px 26px;
+    background: #f58a22;
+    color: #0b2139;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    border-radius: 3px;
+}
+
+.primary:hover {
+    background: #ffac55;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    text-align: center;
+    padding: 130px 24px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.intro h2,
+.process h2,
+.checklist h2 {
+    font-size: clamp(40px, 5vw, 76px);
+    margin: 25px 0;
+}
+
+.intro h2 span,
+.process h2 span,
+.checklist h2 span {
+    color: #e77d1b;
+}
+
+.intro > p:last-child {
+    max-width: 680px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #536274;
+}
+
+/* VISUAL STORY */
+
+.visual-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #0b2139;
+    color: #fff;
+}
+
+.visual-image {
+    min-height: 650px;
+    position: relative;
+}
+
+.visual-copy {
+    padding: clamp(45px, 7vw, 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.visual-copy h2 {
+    font-size: clamp(40px, 4.7vw, 76px);
+    margin: 25px 0;
+}
+
+.visual-copy > p:last-child {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #c6d0d9;
+}
+
+/* RECOVERY PROCESS */
+
+.process {
+    padding: 125px clamp(24px, 7vw, 110px);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 70px;
+}
+
+.steps article {
+    border-top: 2px solid #0b2139;
+    padding-top: 25px;
+}
+
+.number {
+    font-size: 20px;
+    font-weight: 900;
+    color: #e77d1b;
+}
+
+.steps h3 {
+    font-size: 25px;
+    margin: 30px 0 14px;
+}
+
+.steps p {
+    color: #536274;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* CHECKLIST */
+
+.checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    background: #f0ede8;
+    padding: 110px clamp(24px, 7vw, 110px);
+}
+
+.checklist ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.checklist li {
+    padding: 22px 0;
+    border-bottom: 1px solid #c8c6c2;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+
+/* ASSESSMENT */
+
+.assessment {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background: #0b2139;
+}
+
+.assessment-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 22, 39, .97),
+        rgba(5, 22, 39, .76) 55%,
+        rgba(5, 22, 39, .15)
+    );
+}
+
+.assessment-content {
+    position: relative;
+    z-index: 1;
+    padding: 100px clamp(24px, 7vw, 110px);
+}
+
+.assessment h2 {
+    font-size: clamp(48px, 6.7vw, 105px);
+    margin: 25px 0;
+}
+
+.assessment-content > p:not(.eyebrow) {
+    max-width: 510px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.disclaimer,
+.configuration-notice {
+    margin-top: 24px;
+    color: #d3dbe3;
+    font-size: 13px !important;
+}
+
+/* SURVEYVISTA BUTTON */
+
+.assessment-content a.primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f58a22;
+    color: #0b2139;
+    padding: 19px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: .03em;
+    margin-top: 18px;
+}
+
+.assessment-content a.primary:hover {
+    background-color: #ffac55;
+    color: #0b2139;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px clamp(24px, 7vw, 110px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: white;
+}
+
+footer .brand-logo {
+    height: 56px;
+    max-width: 235px;
+}
+
+footer p,
+footer small {
+    font-size: 12px;
+    color: #536274;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .topbar {
+        height: 72px;
+    }
+
+    .brand-logo {
+        height: 42px;
+        max-width: 175px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 22, 39, .92),
+            rgba(5, 22, 39, .5)
+        );
+    }
+
+    .visual-section,
+    .steps,
+    .checklist {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-image {
+        min-height: 420px;
+    }
+
+    .intro,
+    .process,
+    .checklist {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .assessment {
+        min-height: 650px;
+    }
+
+    footer .brand-logo {
+        height: 44px;
+        max-width: 185px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primary {
+        transition: none;
+    }
+}

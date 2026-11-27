@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Funding_Organization__c</fullName>
+    <label>Funding Organization</label>
+    <type>Lookup</type>
+    <referenceTo>Resku_Funding_Organization__c</referenceTo>
+<relationshipLabel>Funding Matches</relationshipLabel>
+<relationshipName>FundingMatches</relationshipName>
+<deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

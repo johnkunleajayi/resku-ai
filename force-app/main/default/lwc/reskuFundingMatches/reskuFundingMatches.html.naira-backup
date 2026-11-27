@@ -1,0 +1,180 @@
+<template>
+    <section class="funding-workspace">
+        <div class="funding-heading">
+            <div>
+                <p class="eyebrow">BUSINESS RECOVERY FINANCING INTELLIGENCE</p>
+                <h3>Funding Assistance &amp; Matching</h3>
+                <p class="description">
+                    Funding recommendations for affected businesses.
+                </p>
+            </div>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh funding matches"
+                title="Refresh"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Total Matches</span>
+                <strong>
+                    <lightning-formatted-number value={totalCount}>
+                    </lightning-formatted-number>
+                </strong>
+            </div>
+            <div class="metric">
+                <span>Matched Funding Value</span>
+                <strong>
+                    â‚¦<lightning-formatted-number
+                        value={totalAmount}
+                        maximum-fraction-digits="0">
+                    </lightning-formatted-number>
+                </strong>
+            </div>
+            <div class="metric">
+                <span>Organizations</span>
+                <strong>{organizationCount}</strong>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="search">
+                <lightning-input
+                    type="search"
+                    label="Search businesses or organizations"
+                    placeholder="Search business or organization..."
+                    onchange={handleSearch}>
+                </lightning-input>
+            </div>
+            <div class="filter">
+                <lightning-combobox
+                    label="Funding status"
+                    value={statusFilter}
+                    options={statusOptions}
+                    onchange={handleStatus}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <template lwc:if={errorMessage}>
+            <div class="error-message" role="alert">{errorMessage}</div>
+        </template>
+
+        <template lwc:if={loading}>
+            <lightning-spinner
+                alternative-text="Loading funding matches"
+                size="small">
+            </lightning-spinner>
+        </template>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Affected Business</th>
+                        <th scope="col">Funding Organization</th>
+                        <th scope="col">Requested Amount</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={records} for:item="item">
+                        <tr key={item.id}>
+                            <td>
+                                <strong>{item.business}</strong>
+                                <span class="secondary">{item.incident}</span>
+                            </td>
+                            <td>{item.organization}</td>
+                            <td class="amount">
+                                ₦<lightning-formatted-number
+                                    value={item.amount}
+                                    maximum-fraction-digits="0">
+                                </lightning-formatted-number>
+                            </td>
+                            <td>
+                                <span class="status">{item.status}</span>
+                            </td>
+                            <td>
+                                <button
+                                    type="button"
+                                    class="details-button"
+                                    data-id={item.id}
+                                    onclick={handleToggleDetails}>
+                                    View
+                                </button>
+                                <template lwc:if={item.expanded}>
+                                    <div class="inline-details">
+                                        <p><strong>Type:</strong> {item.organizationType}</p>
+                                        <p>
+                                            <strong>Minimum:</strong>
+                                            ₦<lightning-formatted-number
+                                                value={item.minimum}
+                                                maximum-fraction-digits="0">
+                                            </lightning-formatted-number>
+                                        </p>
+                                        <p>
+                                            <strong>Maximum:</strong>
+                                            ₦<lightning-formatted-number
+                                                value={item.maximum}
+                                                maximum-fraction-digits="0">
+                                            </lightning-formatted-number>
+                                        </p>
+                                        <p>
+                                            <strong>Matched:</strong>
+                                            <lightning-formatted-date-time
+                                                value={item.matchedDate}
+                                                year="numeric"
+                                                month="short"
+                                                day="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </p>
+                                    </div>
+                                </template>
+                            </td>
+                        </tr>
+                    </template>                </tbody>
+            </table>
+        </div>
+
+        <template lwc:if={hasRecords}>
+            <div class="pagination">
+                <span>
+                    Showing {showingFrom}â€“{showingTo}
+                    of {totalCount} matches
+                </span>
+                <div class="pagination-actions">
+                    <lightning-button
+                        label="Previous"
+                        onclick={handlePrevious}
+                        disabled={previousDisabled}>
+                    </lightning-button>
+                    <span>Page {pageNumber}</span>
+                    <lightning-button
+                        label="Next"
+                        onclick={handleNext}
+                        disabled={nextDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template lwc:if={hasRecords}>
+        </template>
+        <template lwc:else>
+            <template lwc:if={loading}>
+            </template>
+            <template lwc:else>
+                <p class="empty-state">No funding matches found.</p>
+            </template>
+        </template>
+
+        <p class="disclaimer">
+            Funding matches are advisory referrals only, not funding approval
+            or disbursement. Funding organizations shown are fictional
+            demonstration examples.
+        </p>
+    </section>
+</template>

@@ -1,0 +1,174 @@
+﻿{
+    "records":  [
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007Rm4XEAS"
+                                       },
+                        "Id":  "a1Uaj000007Rm4XEAS",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000000",
+                        "CreatedDate":  "2026-11-18T08:53:25.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T08:53:25.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T08:53:25.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9RG1EAN",
+                        "Notes__c":  "Dispatch approved and response team assigned.",
+                        "Occurred_At__c":  "2026-11-18T08:53:25.000+0000",
+                        "Sequence__c":  1,
+                        "Status__c":  "Assigned"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007Rm69EAC"
+                                       },
+                        "Id":  "a1Uaj000007Rm69EAC",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000001",
+                        "CreatedDate":  "2026-11-18T08:54:08.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T08:54:08.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T08:54:08.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9RG1EAN",
+                        "Notes__c":  "Dispatch advanced to En Route.",
+                        "Occurred_At__c":  "2026-11-18T08:54:08.000+0000",
+                        "Sequence__c":  2,
+                        "Status__c":  "En Route"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007Rm7lEAC"
+                                       },
+                        "Id":  "a1Uaj000007Rm7lEAC",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000002",
+                        "CreatedDate":  "2026-11-18T08:54:21.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T08:54:21.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T08:54:21.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9RG1EAN",
+                        "Notes__c":  "Dispatch advanced to On Site.",
+                        "Occurred_At__c":  "2026-11-18T08:54:21.000+0000",
+                        "Sequence__c":  3,
+                        "Status__c":  "On Site"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007Rm9NEAS"
+                                       },
+                        "Id":  "a1Uaj000007Rm9NEAS",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000003",
+                        "CreatedDate":  "2026-11-18T08:54:28.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T08:54:28.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T08:54:28.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9RG1EAN",
+                        "Notes__c":  "Dispatch advanced to Completed.",
+                        "Occurred_At__c":  "2026-11-18T08:54:28.000+0000",
+                        "Sequence__c":  4,
+                        "Status__c":  "Completed"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007RmhFEAS"
+                                       },
+                        "Id":  "a1Uaj000007RmhFEAS",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000004",
+                        "CreatedDate":  "2026-11-18T09:30:26.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T09:30:26.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T09:30:26.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9SQbEAN",
+                        "Notes__c":  "Dispatch approved and response team assigned.",
+                        "Occurred_At__c":  "2026-11-18T09:30:26.000+0000",
+                        "Sequence__c":  1,
+                        "Status__c":  "Assigned"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007RmirEAC"
+                                       },
+                        "Id":  "a1Uaj000007RmirEAC",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000005",
+                        "CreatedDate":  "2026-11-18T09:31:09.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T09:31:09.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T09:31:09.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9SQbEAN",
+                        "Notes__c":  "Dispatch advanced to En Route.",
+                        "Occurred_At__c":  "2026-11-18T09:31:09.000+0000",
+                        "Sequence__c":  2,
+                        "Status__c":  "En Route"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007RmkTEAS"
+                                       },
+                        "Id":  "a1Uaj000007RmkTEAS",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000006",
+                        "CreatedDate":  "2026-11-18T09:31:12.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T09:31:12.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T09:31:12.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9SQbEAN",
+                        "Notes__c":  "Dispatch advanced to On Site.",
+                        "Occurred_At__c":  "2026-11-18T09:31:12.000+0000",
+                        "Sequence__c":  3,
+                        "Status__c":  "On Site"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch_Event__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch_Event__c/a1Uaj000007Rmm5EAC"
+                                       },
+                        "Id":  "a1Uaj000007Rmm5EAC",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "DLE-000007",
+                        "CreatedDate":  "2026-11-18T09:31:15.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T09:31:15.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T09:31:15.000+0000",
+                        "Changed_By__c":  "005aj00000hEZTNAA4",
+                        "Dispatch__c":  "a1Raj00000D9SQbEAN",
+                        "Notes__c":  "Dispatch advanced to Completed.",
+                        "Occurred_At__c":  "2026-11-18T09:31:15.000+0000",
+                        "Sequence__c":  4,
+                        "Status__c":  "Completed"
+                    }
+                ],
+    "totalSize":  8,
+    "done":  true
+}

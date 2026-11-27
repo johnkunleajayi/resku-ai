@@ -1,0 +1,149 @@
+<template>
+    <main class="workspace">
+        <header class="header">
+            <div>
+                <p class="eyebrow">RESKUAI / OPERATIONS CENTER</p>
+                <h1>Crisis Response Command Center</h1>
+                <p class="subtitle">
+                    Protecting Lives. Preserving Livelihoods. Accelerating Recovery.
+                </p>
+            </div>
+            
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">INTELLIGENT CRISIS RESPONSE</p>
+            <h2>Respond faster. Recover stronger.</h2>
+            <p>
+                One command center for incidents, response teams,
+                business impact and recovery.
+            </p>
+        </section>
+
+        <section class="metrics">
+            <template for:each={metrics} for:item="item">
+                <article class="metric" key={item.label}>
+                    <p>{item.label}</p>
+                    <strong>{item.value}</strong>
+                    <span>{item.detail}</span>
+                </article>
+            </template>
+        </section>
+
+        <section class="columns">
+            <article class="panel">
+                <p class="eyebrow">INCIDENT INTELLIGENCE</p>
+                <h3>Priority Incidents</h3>
+
+                <template lwc:if={incidentsLoading}>
+                    <p>Loading incidents...</p>
+                </template>
+
+                <template lwc:elseif={incidentsError}>
+                    <p>Unable to load incidents.</p>
+                </template>
+
+                <template lwc:elseif={showEmptyIncidents}>
+                    <p>No incidents reported yet.</p>
+                </template>
+
+                <template lwc:else>
+                    <template for:each={incidents} for:item="item">
+                        <div class="entry" key={item.id}>
+                            <div>
+                                <strong>{item.title}</strong>
+                                <p>{item.location}</p>
+                            </div>
+                            <span class={item.style}>{item.priority}</span>
+                        </div>
+                    </template>
+                </template>
+            </article>
+
+            <article class="panel">
+                <p class="eyebrow">RESOURCE READINESS</p>
+                <h3>Response Teams</h3>
+
+                <template lwc:if={teamsLoading}>
+                    <p>Loading response teams...</p>
+                </template>
+
+                <template lwc:elseif={teamsError}>
+                    <p>Unable to load response teams.</p>
+                </template>
+
+                <template lwc:elseif={showEmptyTeams}>
+                    <p>No response teams registered yet.</p>
+                </template>
+
+                <template lwc:else>
+                    <template for:each={teams} for:item="item">
+                        <div class="entry" key={item.id}>
+                            <div>
+                                <strong>{item.name}</strong>
+                                <p>{item.area}</p>
+                            </div>
+                            <span class={item.style}>{item.status}</span>
+                        </div>
+                    </template>
+                </template>
+            </article>
+        </section>
+
+        <section class="recovery">
+            <div>
+                <p class="eyebrow">BUSINESS RESILIENCE</p>
+                <h3>Recovery Monitoring</h3>
+                <p>Live business recovery progress from Salesforce.</p>
+
+                <template lwc:if={recoveryLoading}>
+                    <p>Loading recovery data...</p>
+                </template>
+
+                <template lwc:elseif={recoveryError}>
+                    <p>Unable to load recovery data.</p>
+                </template>
+
+                <template lwc:elseif={hasRecoveryData}>
+                    <p>
+                        Recovered: {recovery.recovered} |
+                        Still recovering: {recovery.remaining} |
+                        Total affected: {recovery.total}
+                    </p>
+                    <div class="recovery-progress"
+                         role="progressbar"
+                         aria-label="Business recovery progress"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow={recovery.percentage}>
+                        <div class="recovery-progress-fill"
+                             style={recovery.barStyle}></div>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <p>No recovery data yet.</p>
+                </template>
+            </div>
+
+            <div class="recovery-value">
+                <template lwc:if={recoveryLoading}>
+                    <strong>...</strong>
+                    <span>Loading</span>
+                </template>
+                <template lwc:elseif={recoveryError}>
+                    <strong>--</strong>
+                    <span>Data unavailable</span>
+                </template>
+                <template lwc:else>
+                    <strong>{recoveryPercentageLabel}</strong>
+                    <span>Actual recovery rate</span>
+                </template>
+            </div>
+        </section>
+
+        <footer>
+            RESKUAI - INTELLIGENT CRISIS RESPONSE &amp; BUSINESS RESILIENCE
+        </footer>
+    </main>
+</template>

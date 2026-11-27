@@ -1,0 +1,157 @@
+﻿RESKUAI SCHEMA VERIFICATION
+Org alias: KobentraAI
+Generated: 2026-11-18 12:18:45
+READ-ONLY: no org or source changes
+
+RESKU OBJECTS: Resku_Affected_Business__c, Resku_Dispatch__c, Resku_Dispatch_Event__c, Resku_Incident__c, Resku_Recovery_Assessment__c, Resku_Recovery_Progress__c, Resku_Response_Team__c
+
+=== Resku_Affected_Business__c ===
+Label: Resku Affected Business
+Business_Contact_Email__c | Business Contact Email | type=email | referenceTo= | relationshipName=
+Business_Location__c | Business Location | type=string | referenceTo= | relationshipName=
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Estimated_Loss__c | Estimated Loss (NGN) | type=currency | referenceTo= | relationshipName=
+Id | Record ID | type=id | referenceTo= | relationshipName=
+Incident__c | Related Incident | type=reference | referenceTo=Resku_Incident__c | relationshipName=Incident__r
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+LastReferencedDate | Last Referenced Date | type=datetime | referenceTo= | relationshipName=
+LastViewedDate | Last Viewed Date | type=datetime | referenceTo= | relationshipName=
+Name | Business Name | type=string | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+Recovery_Status__c | Recovery Status | type=picklist | referenceTo= | relationshipName=
+Reported_Incident_Date__c | Reported Incident Date | type=date | referenceTo= | relationshipName=
+Reported_Incident_Type__c | Reported Incident Type | type=picklist | referenceTo= | relationshipName=
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+
+=== Resku_Dispatch__c ===
+Label: Resku Dispatch
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Dispatch_Status__c | Dispatch Status | type=picklist | referenceTo= | relationshipName=
+Dispatched_At__c | Dispatched At | type=datetime | referenceTo= | relationshipName=
+Id | Record ID | type=id | referenceTo= | relationshipName=
+Incident__c | Incident | type=reference | referenceTo=Resku_Incident__c | relationshipName=Incident__r
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+LastReferencedDate | Last Referenced Date | type=datetime | referenceTo= | relationshipName=
+LastViewedDate | Last Viewed Date | type=datetime | referenceTo= | relationshipName=
+Name | Name | type=string | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+Response_Team__c | Response Team | type=reference | referenceTo=Resku_Response_Team__c | relationshipName=Response_Team__r
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+
+=== Resku_Dispatch_Event__c ===
+Label: Dispatch Lifecycle Event
+Changed_By__c | Changed By | type=reference | referenceTo=User | relationshipName=Changed_By__r
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Dispatch__c | Dispatch | type=reference | referenceTo=Resku_Dispatch__c | relationshipName=Dispatch__r
+Id | Record ID | type=id | referenceTo= | relationshipName=
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+Name | Dispatch Event Number | type=string | referenceTo= | relationshipName=
+Notes__c | Notes | type=textarea | referenceTo= | relationshipName=
+Occurred_At__c | Occurred At | type=datetime | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+Sequence__c | Sequence | type=double | referenceTo= | relationshipName=
+Status__c | Status | type=picklist | referenceTo= | relationshipName=
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+
+=== Resku_Incident__c ===
+Label: Resku Incident
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Description__c | Description | type=textarea | referenceTo= | relationshipName=
+Id | Record ID | type=id | referenceTo= | relationshipName=
+Incident_Date__c | Incident Date | type=date | referenceTo= | relationshipName=
+Incident_Status__c | Incident Status | type=picklist | referenceTo= | relationshipName=
+Incident_Type__c | Incident Type | type=picklist | referenceTo= | relationshipName=
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+LastReferencedDate | Last Referenced Date | type=datetime | referenceTo= | relationshipName=
+LastViewedDate | Last Viewed Date | type=datetime | referenceTo= | relationshipName=
+Location__c | Incident Location | type=string | referenceTo= | relationshipName=
+Matching_Review_Notes__c | Matching Review Notes | type=textarea | referenceTo= | relationshipName=
+Matching_Review_Status__c | Matching Review Status | type=picklist | referenceTo= | relationshipName=
+Name | Incident Number | type=string | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+Reported_At__c | Reported At | type=datetime | referenceTo= | relationshipName=
+Resolution_Notes__c | Resolution Notes | type=textarea | referenceTo= | relationshipName=
+Resolved_At__c | Resolved At | type=datetime | referenceTo= | relationshipName=
+Resolved_By__c | Resolved By | type=reference | referenceTo=User | relationshipName=Resolved_By__r
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+Urgency_Score__c | Urgency Score | type=double | referenceTo= | relationshipName=
+
+=== Resku_Recovery_Assessment__c ===
+Label: Resku Recovery Assessment
+Acknowledgement_Email_Sent__c | Acknowledgement Email Sent | type=boolean | referenceTo= | relationshipName=
+Acknowledgement_Recipient_Email__c | Acknowledgement Recipient Email | type=email | referenceTo= | relationshipName=
+Additional_Recovery_Support__c | Additional Recovery Support | type=textarea | referenceTo= | relationshipName=
+Affected_Business__c | Affected Business | type=reference | referenceTo=Resku_Affected_Business__c | relationshipName=Affected_Business__r
+Assessment_Status__c | Assessment Status | type=picklist | referenceTo= | relationshipName=
+Assistance_Received__c | Assistance Received | type=picklist | referenceTo= | relationshipName=
+Assistance_Urgency__c | Assistance Urgency | type=picklist | referenceTo= | relationshipName=
+Business_Contact_Email__c | Business Contact Email | type=string | referenceTo= | relationshipName=
+Business_Interruption_Days__c | Business Interruption Days | type=double | referenceTo= | relationshipName=
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Damage_Description__c | Damage Description | type=textarea | referenceTo= | relationshipName=
+Damage_Types__c | Damage Types | type=textarea | referenceTo= | relationshipName=
+Estimated_Recovery_Cost__c | Estimated Recovery Cost | type=currency | referenceTo= | relationshipName=
+Id | Record ID | type=id | referenceTo= | relationshipName=
+Immediate_Needs__c | Immediate Needs | type=textarea | referenceTo= | relationshipName=
+Incident__c | Incident | type=reference | referenceTo=Resku_Incident__c | relationshipName=Incident__r
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+LastReferencedDate | Last Referenced Date | type=datetime | referenceTo= | relationshipName=
+LastViewedDate | Last Viewed Date | type=datetime | referenceTo= | relationshipName=
+Name | Assessment Number | type=string | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+Recovery_Challenges__c | Recovery Challenges | type=textarea | referenceTo= | relationshipName=
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+
+=== Resku_Recovery_Progress__c ===
+Label: Recovery Progress
+Affected_Business__c | Affected Business | type=reference | referenceTo=Resku_Affected_Business__c | relationshipName=Affected_Business__r
+Assistance_Type__c | Assistance Type | type=string | referenceTo= | relationshipName=
+Assistance_Value__c | Assistance Value NGN | type=currency | referenceTo= | relationshipName=
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Evidence_Reference__c | Evidence Reference | type=string | referenceTo= | relationshipName=
+Id | Record ID | type=id | referenceTo= | relationshipName=
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+Name | Progress Number | type=string | referenceTo= | relationshipName=
+Outstanding_Needs__c | Outstanding Needs | type=textarea | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+Progress_Notes__c | Progress Notes | type=textarea | referenceTo= | relationshipName=
+Recorded_At__c | Recorded At | type=datetime | referenceTo= | relationshipName=
+Recorded_By__c | Recorded By | type=reference | referenceTo=User | relationshipName=Recorded_By__r
+Recovery_Stage__c | Recovery Stage at Entry | type=string | referenceTo= | relationshipName=
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+
+=== Resku_Response_Team__c ===
+Label: Resku Response Team
+Availability__c | Availability | type=picklist | referenceTo= | relationshipName=
+CreatedById | Created By ID | type=reference | referenceTo=User | relationshipName=CreatedBy
+CreatedDate | Created Date | type=datetime | referenceTo= | relationshipName=
+Id | Record ID | type=id | referenceTo= | relationshipName=
+IsDeleted | Deleted | type=boolean | referenceTo= | relationshipName=
+LastModifiedById | Last Modified By ID | type=reference | referenceTo=User | relationshipName=LastModifiedBy
+LastModifiedDate | Last Modified Date | type=datetime | referenceTo= | relationshipName=
+LastReferencedDate | Last Referenced Date | type=datetime | referenceTo= | relationshipName=
+LastViewedDate | Last Viewed Date | type=datetime | referenceTo= | relationshipName=
+Name | Name | type=string | referenceTo= | relationshipName=
+Operating_Area__c | Operating Area | type=string | referenceTo= | relationshipName=
+OwnerId | Owner ID | type=reference | referenceTo=Group,User | relationshipName=Owner
+SystemModstamp | System Modstamp | type=datetime | referenceTo= | relationshipName=
+Team_Type__c | Team Type | type=picklist | referenceTo= | relationshipName=
+

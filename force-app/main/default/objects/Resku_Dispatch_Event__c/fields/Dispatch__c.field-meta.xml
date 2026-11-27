@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dispatch__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Dispatch</label>
+    <referenceTo>Resku_Dispatch__c</referenceTo>
+    <relationshipLabel>Dispatch Lifecycle Events</relationshipLabel>
+    <relationshipName>DispatchLifecycleEvents</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

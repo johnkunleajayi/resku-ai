@@ -1,0 +1,428 @@
+
+:host {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #101d30;
+}
+
+.site {
+    background: #f8f8f6;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.topbar {
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(22px, 5vw, 86px);
+    background: #fff;
+    gap: 20px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 58px;
+    max-width: 245px;
+    object-fit: contain;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.topbar nav a {
+    font-size: 13px;
+    font-weight: 700;
+    color: #233348;
+    text-decoration: none;
+}
+
+.navcta,
+.primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    background: #f58a22;
+    color: #0b2139;
+    padding: 17px 23px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: .01em;
+}
+
+.navcta {
+    padding: 13px 17px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 670px;
+    position: relative;
+    background: #10273d;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-image,
+.story img,
+.recover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-image {
+    object-position: center 44%;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(4, 19, 36, .94),
+        rgba(4, 19, 36, .73) 47%,
+        rgba(4, 19, 36, .1)
+    );
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 95px clamp(24px, 7vw, 110px) 45px;
+}
+
+.eyebrow,
+.kicker {
+    font-size: 12px;
+    letter-spacing: .22em;
+    font-weight: 900;
+}
+
+.eyebrow {
+    color: #ffa43d;
+}
+
+.hero h1,
+.statement h2,
+.how h2,
+.recover h2 {
+    font-weight: 950;
+    letter-spacing: -.055em;
+    line-height: 1.02;
+}
+
+.hero h1 {
+    font-size: clamp(43px, 6.5vw, 99px);
+    max-width: 1100px;
+    margin: 24px 0;
+}
+
+.hero h1 em,
+.recover h2 em {
+    font-style: normal;
+    color: #f58a22;
+}
+
+.hero-desc {
+    font-size: clamp(17px, 1.8vw, 23px);
+    max-width: 510px;
+    line-height: 1.5;
+    margin: 0 0 34px;
+}
+
+.hero-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    color: #ddd;
+}
+
+/* STATEMENT */
+
+.statement {
+    text-align: center;
+    padding: 125px 24px 135px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.kicker {
+    color: #e27c20;
+}
+
+.statement h2 {
+    font-size: clamp(34px, 4.3vw, 65px);
+    margin: 25px 0;
+}
+
+.statement h2 span,
+.how h2 span {
+    color: #e77d1b;
+}
+
+.statement p {
+    max-width: 690px;
+    margin: auto;
+    color: #526071;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* DISASTER STORIES */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f8f8f6;
+}
+
+.story {
+    position: relative;
+    min-height: 540px;
+    background: #1d2e3f;
+    overflow: hidden;
+}
+
+.story img {
+    transition: transform .5s;
+}
+
+.story:hover img {
+    transform: scale(1.04);
+}
+
+.story:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(3, 18, 32, .9),
+        transparent 65%
+    );
+}
+
+.story-copy {
+    position: absolute;
+    z-index: 1;
+    bottom: 45px;
+    left: clamp(22px, 4vw, 70px);
+    color: white;
+}
+
+.story-copy span {
+    font-size: 12px;
+    letter-spacing: .16em;
+    color: #ffac55;
+    font-weight: 900;
+}
+
+.story-copy h3 {
+    font-size: clamp(28px, 3.1vw, 49px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    margin: 15px 0 0;
+}
+
+/* HOW IT WORKS */
+
+.how {
+    padding: 125px clamp(24px, 7vw, 110px);
+    background: #0b2139;
+    color: white;
+}
+
+.how-heading h2 {
+    font-size: clamp(52px, 7vw, 104px);
+    margin: 18px 0 65px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.steps > div {
+    border-top: 1px solid #526477;
+    padding-top: 25px;
+}
+
+.number {
+    color: #f58a22;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.steps h3 {
+    font-size: 23px;
+    letter-spacing: -.03em;
+    margin: 24px 0 12px;
+}
+
+.steps p {
+    font-size: 16px;
+    color: #c0cbd5;
+    line-height: 1.6;
+    max-width: 310px;
+}
+
+/* RECOVERY SECTION */
+
+.recover {
+    min-height: 690px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #18354a;
+    color: #fff;
+}
+
+.recover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 22, 39, .95),
+        rgba(5, 22, 39, .72) 44%,
+        rgba(5, 22, 39, .04)
+    );
+}
+
+.recover-copy {
+    position: relative;
+    z-index: 1;
+    padding: 75px clamp(24px, 7vw, 110px);
+}
+
+.recover h2 {
+    font-size: clamp(56px, 7.3vw, 112px);
+    margin: 22px 0 32px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #fff;
+    padding: 60px clamp(24px, 7vw, 110px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer .brand-logo {
+    height: 56px;
+    max-width: 235px;
+}
+
+footer p {
+    font-size: 14px;
+    color: #536274;
+}
+
+footer small {
+    font-size: 11px;
+    color: #667584;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .topbar {
+        height: 72px;
+    }
+
+    .topbar nav {
+        display: none;
+    }
+
+    .brand-logo {
+        height: 42px;
+        max-width: 175px;
+    }
+
+    .navcta {
+        font-size: 11px;
+        padding: 11px;
+    }
+
+    .hero {
+        min-height: 660px;
+    }
+
+    .hero-shade {
+        background: linear-gradient(
+            90deg,
+            rgba(4, 19, 36, .91),
+            rgba(4, 19, 36, .45)
+        );
+    }
+
+    .hero-foot {
+        margin-top: 70px;
+    }
+
+    .story-grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .story {
+        min-height: 440px;
+    }
+
+    .statement,
+    .how {
+        padding-top: 80px;
+        padding-bottom: 85px;
+    }
+
+    .recover {
+        min-height: 620px;
+    }
+
+    .recover-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 22, 39, .88),
+            rgba(5, 22, 39, .22)
+        );
+    }
+
+    footer .brand-logo {
+        height: 44px;
+        max-width: 185px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story img {
+        transition: none;
+    }
+}

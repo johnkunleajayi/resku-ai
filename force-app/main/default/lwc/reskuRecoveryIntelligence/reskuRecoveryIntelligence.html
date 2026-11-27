@@ -1,0 +1,105 @@
+<template>
+    <section class="intelligence">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">RESKUAI / AGENTFORCE</p>
+                <h2>Recovery Intelligence (Agentforce)</h2>
+                <p class="subtitle">Evidence-aware recovery analysis and decision support</p>
+            </div>
+            <lightning-button
+                label={expandedLabel}
+                onclick={togglePanel}
+                variant="neutral">
+            </lightning-button>
+        </div>
+
+        <template lwc:if={expanded}>
+            <div class="panel-body">
+                <div class="selector">
+                    <c-resku-select
+                        label="Affected business"
+                        placeholder="Select a business"
+                        options={businesses}
+                        value={selectedBusinessId}
+                        onchange={handleBusinessChange}
+                        disabled={busy}>
+                    </c-resku-select>
+                </div>
+
+                <p class="status">{statusLabel}</p>
+
+                <template lwc:if={hasBusiness}>
+                    <div class="suggestions">
+                        <template for:each={suggestions} for:item="item" for:index="index">
+                            <lightning-button
+                                key={item.label}
+                                label={item.label}
+                                data-index={index}
+                                onclick={handleSuggestion}
+                                disabled={busy}>
+                            </lightning-button>
+                        </template>
+                    </div>
+
+                    <div class="conversation" role="log" aria-label="Recovery Intelligence conversation">
+                        <template lwc:if={hasMessages}>
+                            <template for:each={messages} for:item="item">
+                                <article key={item.id} class={item.cssClass}>
+                                    <p class="role">{item.role}</p>
+                                    <p class="message-text">{item.text}</p>
+                                </article>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p class="empty">
+                                Select a suggested analysis or ask a recovery question.
+                                The agent will use available assessment and progress records.
+                            </p>
+                        </template>
+                    </div>
+
+                    <template lwc:if={busy}>
+                        <lightning-spinner
+                            alternative-text="Analyzing recovery information"
+                            size="small">
+                        </lightning-spinner>
+                    </template>
+
+                    <template lwc:if={error}>
+                        <p class="error" role="alert">{error}</p>
+                    </template>
+
+                    <lightning-textarea
+                        label="Ask Recovery Intelligence"
+                        value={question}
+                        onchange={handleQuestionChange}
+                        placeholder="What should the recovery officer prioritize?"
+                        max-length="4000"
+                        disabled={busy}>
+                    </lightning-textarea>
+
+                    <div class="actions">
+                        <lightning-button
+                            label="New conversation"
+                            onclick={resetConversation}
+                            disabled={busy}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Ask Agentforce"
+                            variant="brand"
+                            onclick={handleSend}
+                            disabled={cannotSend}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <p class="empty">Choose an affected business to begin.</p>
+                    <template lwc:if={error}>
+                        <p class="error" role="alert">{error}</p>
+                    </template>
+                </template>
+            </div>
+        </template>
+    </section>
+</template>

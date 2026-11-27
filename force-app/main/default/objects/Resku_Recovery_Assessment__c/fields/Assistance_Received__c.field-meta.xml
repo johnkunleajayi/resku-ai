@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assistance_Received__c</fullName>
+    <label>Assistance Received</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Yes — Government assistance</fullName>
+                <default>false</default>
+                <label>Yes — Government assistance</label>
+            </value>
+            <value>
+                <fullName>Yes — NGO or humanitarian organization</fullName>
+                <default>false</default>
+                <label>Yes — NGO or humanitarian organization</label>
+            </value>
+            <value>
+                <fullName>Yes — Insurance compensation</fullName>
+                <default>false</default>
+                <label>Yes — Insurance compensation</label>
+            </value>
+            <value>
+                <fullName>Yes — Community or private sector support</fullName>
+                <default>false</default>
+                <label>Yes — Community or private sector support</label>
+            </value>
+            <value>
+                <fullName>Yes — Multiple sources of assistance</fullName>
+                <default>false</default>
+                <label>Yes — Multiple sources of assistance</label>
+            </value>
+            <value>
+                <fullName>No assistance received</fullName>
+                <default>false</default>
+                <label>No assistance received</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

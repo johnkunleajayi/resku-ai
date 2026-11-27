@@ -1,0 +1,78 @@
+﻿{
+    "records":  [
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Recovery_Progress__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Recovery_Progress__c/a1Vaj00000NOJx7EAH"
+                                       },
+                        "Id":  "a1Vaj00000NOJx7EAH",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "RP-000000",
+                        "CreatedDate":  "2026-11-16T16:19:28.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-16T16:19:28.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-16T16:19:28.000+0000",
+                        "Affected_Business__c":  "a1Paj0001EETacDEQT",
+                        "Assistance_Type__c":  null,
+                        "Assistance_Value__c":  null,
+                        "Evidence_Reference__c":  "DEMO-RECOVERY-001",
+                        "Outstanding_Needs__c":  null,
+                        "Progress_Notes__c":  "Initial recovery coordination completed for demonstration purposes. Government assistance was reported in the original assessment, but its financial value and delivery details have not been independently verified. Outstanding needs include recovery funding, essential utilities, and equipment replacement.",
+                        "Recorded_At__c":  "2026-11-16T16:19:28.000+0000",
+                        "Recorded_By__c":  "005aj00000hEZTNAA4",
+                        "Recovery_Stage__c":  "Recovery in Progress"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Recovery_Progress__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Recovery_Progress__c/a1Vaj00000NWyjlEAD"
+                                       },
+                        "Id":  "a1Vaj00000NWyjlEAD",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "RP-000001",
+                        "CreatedDate":  "2026-11-18T07:03:42.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T07:03:42.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T07:03:42.000+0000",
+                        "Affected_Business__c":  "a1Paj0001EETacDEQT",
+                        "Assistance_Type__c":  null,
+                        "Assistance_Value__c":  null,
+                        "Evidence_Reference__c":  "18th of November test",
+                        "Outstanding_Needs__c":  null,
+                        "Progress_Notes__c":  "This business is now fully recovered",
+                        "Recorded_At__c":  "2026-11-18T07:03:42.000+0000",
+                        "Recorded_By__c":  "005aj00000hEZTNAA4",
+                        "Recovery_Stage__c":  "Partially Recovered"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Recovery_Progress__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Recovery_Progress__c/a1Vaj00000NXNdJEAX"
+                                       },
+                        "Id":  "a1Vaj00000NXNdJEAX",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "RP-000002",
+                        "CreatedDate":  "2026-11-18T10:15:25.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T10:15:25.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T10:15:25.000+0000",
+                        "Affected_Business__c":  "a1Paj0001ELr5TBEQZ",
+                        "Assistance_Type__c":  null,
+                        "Assistance_Value__c":  null,
+                        "Evidence_Reference__c":  "DEMO-ASSESSMENT-001",
+                        "Outstanding_Needs__c":  null,
+                        "Progress_Notes__c":  "Initial damage assessment documented for the affected business. Reported losses, operational disruption and immediate recovery requirements have been recorded.",
+                        "Recorded_At__c":  "2026-11-18T10:15:25.000+0000",
+                        "Recorded_By__c":  "005aj00000hEZTNAA4",
+                        "Recovery_Stage__c":  "Not Started"
+                    }
+                ],
+    "totalSize":  3,
+    "done":  true
+}

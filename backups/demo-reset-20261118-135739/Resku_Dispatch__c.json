@@ -1,0 +1,69 @@
+﻿{
+    "records":  [
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch__c/a1Raj00000D40mjEAB"
+                                       },
+                        "Id":  "a1Raj00000D40mjEAB",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "ReskuAI Approved Dispatch",
+                        "CreatedDate":  "2026-11-16T14:56:53.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-16T15:04:29.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-16T15:04:29.000+0000",
+                        "LastViewedDate":  "2026-11-16T15:04:29.000+0000",
+                        "LastReferencedDate":  "2026-11-16T15:04:29.000+0000",
+                        "Dispatch_Status__c":  "Completed",
+                        "Dispatched_At__c":  "2026-11-16T14:56:52.000+0000",
+                        "Incident__c":  "a1Qaj0000098465EAA",
+                        "Response_Team__c":  "a1Saj00000Gp0ZREAZ"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch__c/a1Raj00000D9RG1EAN"
+                                       },
+                        "Id":  "a1Raj00000D9RG1EAN",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "ReskuAI Approved Dispatch",
+                        "CreatedDate":  "2026-11-18T08:53:25.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T08:54:28.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T08:54:28.000+0000",
+                        "LastViewedDate":  "2026-11-18T08:54:28.000+0000",
+                        "LastReferencedDate":  "2026-11-18T08:54:28.000+0000",
+                        "Dispatch_Status__c":  "Completed",
+                        "Dispatched_At__c":  "2026-11-18T08:53:25.000+0000",
+                        "Incident__c":  "a1Qaj0000099Wq0EAE",
+                        "Response_Team__c":  "a1Saj00000Gp0ZREAZ"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Dispatch__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Dispatch__c/a1Raj00000D9SQbEAN"
+                                       },
+                        "Id":  "a1Raj00000D9SQbEAN",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "ReskuAI Approved Dispatch",
+                        "CreatedDate":  "2026-11-18T09:30:26.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T09:31:15.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T09:31:15.000+0000",
+                        "LastViewedDate":  "2026-11-18T09:31:15.000+0000",
+                        "LastReferencedDate":  "2026-11-18T09:31:15.000+0000",
+                        "Dispatch_Status__c":  "Completed",
+                        "Dispatched_At__c":  "2026-11-18T09:30:26.000+0000",
+                        "Incident__c":  "a1Qaj0000099W8LEAU",
+                        "Response_Team__c":  "a1Saj00000Gp0ZREAZ"
+                    }
+                ],
+    "totalSize":  3,
+    "done":  true
+}

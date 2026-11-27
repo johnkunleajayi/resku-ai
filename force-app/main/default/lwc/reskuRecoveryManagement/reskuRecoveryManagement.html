@@ -1,0 +1,106 @@
+<template>
+    <section class="recovery-workspace">
+        <div class="heading">
+            <div>
+                <p class="eyebrow">BUSINESS RECOVERY OPERATIONS</p>
+                <h3>Recovery Management</h3>
+                <p>SurveyVista assessment evidence and human-approved recovery progress.</p>
+            </div>
+            <span class="tag">INDEPENDENT OF INCIDENT CLOSURE</span>
+        </div>
+
+        <div class="directory-tools">
+            <div class="search-group">
+                <lightning-input type="search" label="Search businesses" placeholder="Business name or location"
+                    value={searchInput} onchange={handleSearchInput} onkeydown={handleSearchKeydown}></lightning-input>
+                <lightning-button label="Search" onclick={handleSearch}></lightning-button>
+            </div>
+            <c-resku-select label="Recovery stage" value={recoveryFilter} options={filterOptions}
+                onchange={handleFilter}></c-resku-select>
+            <lightning-button label="Clear filters" onclick={handleClear}></lightning-button>
+        </div>
+
+        <template lwc:if={errorMessage}><p class="error">{errorMessage}</p></template>
+        <template lwc:if={loading}><p class="directory-feedback">Loading affected businesses...</p></template>
+        <template lwc:else>
+            <div class="directory-summary">
+                <strong>{totalCount} businesses</strong>
+                <span>Showing {pageStart}–{pageEnd}</span>
+            </div>
+            <template lwc:if={hasRecords}>
+                <div class="directory-list">
+                    <template for:each={records} for:item="business">
+                        <button key={business.businessId} type="button" class={business.rowClass}
+                            data-id={business.businessId} onclick={handleSelectBusiness}>
+                            <span class="directory-identity">
+                                <strong>{business.businessName}</strong>
+                                <small>{business.location}</small>
+                            </span>
+                            <span class="directory-meta">
+                                <span class="directory-status">{business.recoveryStatus}</span>
+                                <small>Incident: {business.incidentStatus}</small>
+                            </span>
+                        </button>
+                    </template>
+                </div>
+                <div class="directory-pagination">
+                    <span>Page {pageNumber}</span>
+                    <div>
+                        <lightning-button label="Previous" onclick={handlePrevious} disabled={previousDisabled}></lightning-button>
+                        <lightning-button label="Next" onclick={handleNext} disabled={nextDisabled}></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <template lwc:else><p class="directory-feedback">No businesses match your search or recovery stage.</p></template>
+        </template>
+
+        <template lwc:if={detailLoading}><p class="directory-feedback">Loading selected business assessment...</p></template>
+        <template lwc:if={detailError}><p class="error">{detailError}</p></template>
+        <template lwc:if={hasSelection}>
+            <article class="business-card recovery-detail">
+                <div class="business-header">
+                    <div><h4>{selectedBusiness.businessName}</h4><p>{selectedBusiness.location}</p></div>
+                    <span class="status">{selectedBusiness.recoveryStatus}</span>
+                </div>
+                <div class="facts">
+                    <div>
+    <small>
+        Incident status
+        <lightning-helptext
+            content="Incident response activities have been completed and findings reported. This does not mean the affected business has recovered; business recovery is tracked separately.">
+        </lightning-helptext>
+    </small>
+    <strong>{selectedBusiness.incidentStatus}</strong>
+</div>
+                    <div><small>Estimated business loss (NGN)</small><lightning-formatted-number value={selectedBusiness.estimatedLoss} maximum-fraction-digits="0"></lightning-formatted-number></div>
+                    <div><small>Recovery cost (NGN)</small><lightning-formatted-number value={selectedBusiness.recoveryCost} maximum-fraction-digits="0"></lightning-formatted-number></div>
+                    <div><small>Interruption days</small><strong>{selectedBusiness.interruptionDays}</strong></div>
+                </div>
+                <template lwc:if={selectionHasAssessment}>
+                    <div class="assessment">
+                        <p><b>Assessment:</b> {selectedBusiness.assessmentStatus}</p>
+                        <p><b>Damage:</b> {selectedBusiness.damageDescription}</p>
+                        <p><b>Immediate needs:</b> {selectedBusiness.immediateNeeds}</p>
+                        <p><b>Assistance urgency:</b> {selectedBusiness.assistanceUrgency}</p>
+                        <p><b>Assistance received:</b> {selectedBusiness.assistanceReceived}</p>
+                        <p><b>Recovery challenges:</b> {selectedBusiness.recoveryChallenges}</p>
+                        <p><b>Additional support:</b> {selectedBusiness.additionalSupport}</p>
+                    </div>
+                </template>
+                <template lwc:else><p>No linked recovery assessment yet.</p></template>
+                <div class="actions">
+                    <template lwc:if={selectionHasNext}>
+                        <c-resku-select label="Target recovery stage" value={targetStatus} options={targetStageOptions} onchange={handleTargetStage} disabled={busy}></c-resku-select>
+                        <lightning-button variant="brand" label="Update Recovery Stage" onclick={handleAdvance} disabled={busy}></lightning-button>
+                    </template>
+                    <template lwc:elseif={selectionIsRecovered}><strong>Fully Recovered</strong></template>
+                    <template lwc:else><span>Status unavailable for progression</span></template>
+                </div>
+            </article>
+        </template>
+        <template lwc:else>
+            <p class="directory-hint">Select a business above to review its assessment and recovery actions.</p>
+        </template>
+        <p class="disclaimer">Recovery stages require operator confirmation and supporting evidence. Marking a business Fully Recovered never changes incident or dispatch status.</p>
+    </section>
+</template>

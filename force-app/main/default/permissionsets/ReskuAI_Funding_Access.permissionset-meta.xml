@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>ReskuAI funding organization and match access.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>ReskuAI Funding Access</label>
+    <fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Organization__c.Active__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Organization__c.Contact_Email__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Organization__c.Maximum_Funding__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Organization__c.Minimum_Funding__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Organization__c.Organization_Type__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Organization__c.Supported_Incident_Type__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Match__c.Affected_Business__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Match__c.Funding_Organization__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Match__c.Matched_Date__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Match__c.Match_Status__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+<fieldPermissions>
+    <editable>true</editable>
+    <field>Resku_Funding_Match__c.Requested_Amount__c</field>
+    <readable>true</readable>
+</fieldPermissions>
+    <objectPermissions>
+    <allowCreate>true</allowCreate>
+    <allowDelete>true</allowDelete>
+    <allowEdit>true</allowEdit>
+    <allowRead>true</allowRead>
+    <modifyAllRecords>false</modifyAllRecords>
+    <object>Resku_Funding_Organization__c</object>
+    <viewAllRecords>false</viewAllRecords>
+</objectPermissions>
+<objectPermissions>
+    <allowCreate>true</allowCreate>
+    <allowDelete>true</allowDelete>
+    <allowEdit>true</allowEdit>
+    <allowRead>true</allowRead>
+    <modifyAllRecords>false</modifyAllRecords>
+    <object>Resku_Funding_Match__c</object>
+    <viewAllRecords>false</viewAllRecords>
+</objectPermissions>
+</PermissionSet>

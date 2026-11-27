@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>ReskuAI</label>
+    <description>Intelligent Crisis Response and Business Resilience</description>
+    <formFactors>Large</formFactors>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>Resku_Incident__c</tabs>
+    <tabs>Resku_Affected_Business__c</tabs>
+    <tabs>Resku_Response_Team__c</tabs>
+    <tabs>Resku_Dispatch__c</tabs>
+    <tabs>Resku_Recovery_Assessment__c</tabs>
+    <tabs>Resku_Funding_Organization__c</tabs>
+    <tabs>Resku_Funding_Match__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

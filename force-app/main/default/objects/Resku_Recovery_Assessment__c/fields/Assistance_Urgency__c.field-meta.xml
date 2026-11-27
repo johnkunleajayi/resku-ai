@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assistance_Urgency__c</fullName>
+    <label>Assistance Urgency</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Critical — Immediate assistance required within 24 hours</fullName>
+                <default>false</default>
+                <label>Critical — Immediate assistance required within 24 hours</label>
+            </value>
+            <value>
+                <fullName>High — Assistance required within 2–3 days</fullName>
+                <default>false</default>
+                <label>High — Assistance required within 2–3 days</label>
+            </value>
+            <value>
+                <fullName>Moderate — Assistance required within 4–7 days</fullName>
+                <default>false</default>
+                <label>Moderate — Assistance required within 4–7 days</label>
+            </value>
+            <value>
+                <fullName>Low — Assistance can wait more than 7 days</fullName>
+                <default>false</default>
+                <label>Low — Assistance can wait more than 7 days</label>
+            </value>
+            <value>
+                <fullName>No assistance required</fullName>
+                <default>false</default>
+                <label>No assistance required</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

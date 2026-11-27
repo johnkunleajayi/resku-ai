@@ -1,0 +1,154 @@
+<template>
+    <section class="workspace">
+        <div class="heading">
+            <div>
+                <p class="eyebrow">RECOVERY ACCOUNTABILITY</p>
+                <h3>Assistance &amp; Progress Tracking</h3>
+                <p>Record support, outstanding needs and evidence before advancing a recovery stage.</p>
+            </div>
+            <span class="tag">HUMAN-DOCUMENTED</span>
+        </div>
+
+        <template lwc:if={error}>
+            <p class="error" role="alert">{error}</p>
+        </template>
+
+        <template lwc:if={hasBusinesses}>
+            <lightning-combobox
+                label="Affected Business"
+                options={businesses}
+                value={selectedBusinessId}
+                onchange={handleBusiness}>
+            </lightning-combobox>
+
+            <div class="quick-entry">
+                <div class="quick-entry-heading">
+                    <strong>Quick Progress Entry</strong>
+                    <span>OPTIONAL SHORTCUT</span>
+                </div>
+                <p>Select a template to populate editable progress notes. Choose an evidence reference separately.</p>
+
+                <div class="quick-entry-grid">
+                    <lightning-combobox
+                        label="Quick Progress Template"
+                        placeholder="Select a recovery activity"
+                        options={progressTemplates}
+                        value={selectedTemplate}
+                        onchange={handleTemplate}>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        label="Evidence Reference Shortcut"
+                        options={evidenceOptions}
+                        value={selectedEvidenceOption}
+                        onchange={handleEvidenceOption}>
+                    </lightning-combobox>
+                </div>
+
+                <template lwc:if={isDemoEvidence}>
+                    <p class="demo-warning">
+                        Demo reference selected. This is a sample identifier, not verified documentary evidence.
+                    </p>
+                </template>
+            </div>
+
+            <div class="form">
+                <lightning-textarea
+                    label="Progress notes (required)"
+                    data-field="notes"
+                    value={notes}
+                    onchange={handleField}
+                    required>
+                </lightning-textarea>
+
+                <lightning-input
+                    label="Evidence reference (required)"
+                    data-field="evidence"
+                    value={evidence}
+                    onchange={handleField}
+                    required>
+                </lightning-input>
+
+                <lightning-input
+                    label="Assistance provided / type"
+                    data-field="assistanceType"
+                    value={assistanceType}
+                    onchange={handleField}>
+                </lightning-input>
+
+                <lightning-input
+                    label="Assistance value (NGN)"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    data-field="assistanceValue"
+                    value={assistanceValue}
+                    onchange={handleField}>
+                </lightning-input>
+
+                <lightning-textarea
+                    label="Outstanding needs"
+                    data-field="outstandingNeeds"
+                    value={outstandingNeeds}
+                    onchange={handleField}>
+                </lightning-textarea>
+            </div>
+
+            <div class="actions">
+                <lightning-button
+                    variant="brand"
+                    label="Record Recovery Progress"
+                    onclick={handleSave}
+                    disabled={busy}>
+                </lightning-button>
+            </div>
+
+            <h4>Progress History</h4>
+
+            <template lwc:if={hasEntries}>
+                <template for:each={selectedEntries} for:item="entry">
+                    <article class="entry" key={entry.id}>
+                        <div class="entry-top">
+                            <strong>{entry.stage}</strong>
+                            <lightning-formatted-date-time
+                                value={entry.recordedAt}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </div>
+
+                        <p>{entry.notes}</p>
+                        <p><b>Evidence:</b> {entry.evidence}</p>
+                        <p><b>Assistance:</b> {entry.assistanceType}</p>
+                        <p>
+                            <b>Value (NGN):</b>
+                            <lightning-formatted-number
+                                value={entry.assistanceValue}
+                                maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                        </p>
+                        <p><b>Outstanding:</b> {entry.outstandingNeeds}</p>
+                        <small>Recorded by {entry.recordedBy}</small>
+                    </article>
+                </template>
+            </template>
+
+            <template lwc:else>
+                <p>No documented progress for this business yet.</p>
+            </template>
+        </template>
+
+        <template lwc:else>
+            <p>No affected businesses available.</p>
+        </template>
+
+        <p class="notice">
+            Evidence references are operator-supplied and are not automatically verified.
+            Stage advancement still requires separate human confirmation.
+            Incident resolution and dispatch history are unaffected.
+        </p>
+    </section>
+</template>

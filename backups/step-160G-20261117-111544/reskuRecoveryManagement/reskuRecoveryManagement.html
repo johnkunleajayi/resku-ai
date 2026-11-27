@@ -1,0 +1,34 @@
+<template>
+    <section class="recovery-workspace">
+        <div class="heading"><div><p class="eyebrow">BUSINESS RECOVERY OPERATIONS</p><h3>Recovery Management</h3><p>SurveyVista assessment evidence and human-approved recovery progress.</p></div><span class="tag">INDEPENDENT OF INCIDENT CLOSURE</span></div>
+        <template lwc:if={loading}><p>Loading affected businesses...</p></template>
+        <template lwc:elseif={errorMessage}><p class="error">{errorMessage}</p></template>
+        <template lwc:elseif={hasRecords}>
+            <template for:each={records} for:item="business">
+                <article key={business.businessId} class="business-card">
+                    <div class="business-header"><div><h4>{business.businessName}</h4><p>{business.location}</p></div><span class="status">{business.recoveryStatus}</span></div>
+                    <div class="facts">
+                        <div><small>Incident status</small><strong>{business.incidentStatus}</strong></div>
+                        <div><small>Estimated business loss (NGN)</small><lightning-formatted-number value={business.estimatedLoss} maximum-fraction-digits="0"></lightning-formatted-number></div>
+                        <div><small>Recovery cost (NGN)</small><lightning-formatted-number value={business.recoveryCost} maximum-fraction-digits="0"></lightning-formatted-number></div>
+                        <div><small>Interruption days</small><strong>{business.interruptionDays}</strong></div>
+                    </div>
+                    <template lwc:if={business.hasAssessment}>
+                        <div class="assessment"><p><b>Assessment:</b> {business.assessmentStatus}</p><p><b>Damage:</b> {business.damageDescription}</p><p><b>Immediate needs:</b> {business.immediateNeeds}</p><p><b>Assistance urgency:</b> {business.assistanceUrgency}</p><p><b>Assistance received:</b> {business.assistanceReceived}</p><p><b>Recovery challenges:</b> {business.recoveryChallenges}</p><p><b>Additional support:</b> {business.additionalSupport}</p></div>
+                    </template>
+                    <template lwc:else><p>No linked recovery assessment yet.</p></template>
+                    <div class="actions">
+                        <template lwc:if={business.hasNext}>
+                            <lightning-button variant="brand" label="Advance Recovery Stage" data-id={business.businessId} onclick={handleAdvance} disabled={busy}></lightning-button>
+                            <span>Next: {business.nextStatus}</span>
+                        </template>
+                        <template lwc:elseif={business.isRecovered}><strong>Fully recovered</strong></template>
+                        <template lwc:else><span>Status unavailable for progression</span></template>
+                    </div>
+                </article>
+            </template>
+        </template>
+        <template lwc:else><p>No affected businesses registered.</p></template>
+        <p class="disclaimer">Recovery stages require operator confirmation. Verify supporting evidence before marking a business fully recovered. This action never changes incident or dispatch status.</p>
+    </section>
+</template>

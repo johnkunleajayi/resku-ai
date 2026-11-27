@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Timestamped lifecycle history for ReskuAI response dispatches.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <label>Dispatch Lifecycle Event</label>
+    <nameField>
+        <displayFormat>DLE-{000000}</displayFormat>
+        <label>Dispatch Event Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Dispatch Lifecycle Events</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

@@ -1,0 +1,11 @@
+:host { display: block; min-width: 0; width: 100%; }
+.mobile { display: none; }
+.desktop { min-width: 0; }
+.selected-label { color: #52627b; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.selected-label:not(:empty) { margin-top: 5px; }
+select { width: 100%; max-width: 100%; min-height: 36px; font: inherit; font-size: 16px; color: #17243b; background-color: #fff; }
+select:focus-visible { outline: 3px solid #3972c5; outline-offset: 2px; }
+@media (max-width: 767px) {
+    .desktop { display: none; }
+    .mobile { display: block; }
+}

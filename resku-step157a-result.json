@@ -1,0 +1,194 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-11-16T15:20:36.000Z",
+    "createdBy": "005aj00000hEZTN",
+    "createdByName": "John Olukunle Ajayi",
+    "createdDate": "2026-11-16T15:20:27.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c.Changed_By__c",
+          "id": "00Naj00006MHhgkEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c.Dispatch__c",
+          "id": "00Naj00006MHhglEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c.Notes__c",
+          "id": "00Naj00006MHhgmEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c.Occurred_At__c",
+          "id": "00Naj00006MHhgnEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c.Sequence__c",
+          "id": "00Naj00006MHhgoEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c.Status__c",
+          "id": "00Naj00006MHhgpEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomObject",
+          "created": true,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Dispatch_Event__c.object",
+          "fullName": "Resku_Dispatch_Event__c",
+          "id": "01Iaj00000GUbtlEAD",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/ReskuAI_Administrator.permissionset",
+          "fullName": "ReskuAI_Administrator",
+          "id": "0PSaj00000iena9GAA",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-11-16T15:20:35.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afaj00000rnb6LCAQ",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-11-16T15:20:36.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 8,
+    "numberComponentsTotal": 8,
+    "numberFiles": "5",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-11-16T15:20:30.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 2472,
+    "files": [
+      {
+        "fullName": "Resku_Dispatch_Event__c.Changed_By__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\fields\\Changed_By__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Dispatch_Event__c.Dispatch__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\fields\\Dispatch__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Dispatch_Event__c.Notes__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\fields\\Notes__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Dispatch_Event__c.Occurred_At__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\fields\\Occurred_At__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Dispatch_Event__c.Sequence__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\fields\\Sequence__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Dispatch_Event__c.Status__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\fields\\Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Dispatch_Event__c",
+        "type": "CustomObject",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Dispatch_Event__c\\Resku_Dispatch_Event__c.object-meta.xml"
+      },
+      {
+        "fullName": "ReskuAI_Administrator",
+        "type": "PermissionSet",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\permissionsets\\ReskuAI_Administrator.permissionset-meta.xml"
+      }
+    ],
+    "zipFileCount": 3,
+    "deployUrl": "https://orgfarm-7cee962a58-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afaj00000rnb6LCAQ%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

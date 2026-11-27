@@ -1,0 +1,114 @@
+:host {
+    display: block;
+    margin: 1.25rem 0;
+}
+
+.intelligence {
+    border: 1px solid #dce3ef;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(16, 34, 61, .06);
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem;
+    background: linear-gradient(110deg, #f5f8ff, #fff);
+}
+
+.eyebrow {
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    color: #4265a3;
+}
+
+h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #17253e;
+    margin: .35rem 0;
+}
+
+.subtitle, .status, .empty {
+    color: #617089;
+    font-size: .85rem;
+}
+
+.panel-body {
+    padding: 1.4rem;
+    border-top: 1px solid #e7ecf5;
+}
+
+.selector {
+    max-width: 32rem;
+}
+
+.status {
+    margin: .8rem 0;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1rem 0;
+}
+
+.conversation {
+    min-height: 130px;
+    max-height: 420px;
+    overflow-y: auto;
+    background: #f8faff;
+    border: 1px solid #e4eaf4;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.message {
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: .8rem;
+    border: 1px solid #e2e8f3;
+    background: white;
+}
+
+.officer {
+    border-left: 3px solid #5275bc;
+}
+
+.agent {
+    border-left: 3px solid #8d72c9;
+}
+
+.role {
+    font-weight: 800;
+    font-size: .75rem;
+    margin-bottom: .45rem;
+    color: #344664;
+}
+
+.message-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #263650;
+    line-height: 1.6;
+}
+
+.error {
+    color: #b42318;
+    margin: .8rem 0;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1rem;
+}

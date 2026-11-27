@@ -1,0 +1,68 @@
+import { createElement } from 'lwc';
+import ReskuCommandCenter from 'c/reskuCommandCenter';
+import getBusinesses from '@salesforce/apex/ReskuRecoveryManagementService.getBusinesses';
+import getRecoveryDirectory from '@salesforce/apex/ReskuRecoveryManagementService.getRecoveryDirectory';
+import askAgent from '@salesforce/apex/ReskuRecoveryIntelligenceController.askAgent';
+import { refreshApex } from '@salesforce/apex';
+jest.mock('@salesforce/apex/ReskuCommandCenterController.getDashboardMetrics',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuCommandCenterController.getPriorityIncidents',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuCommandCenterController.getResponseTeams',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuCommandCenterController.getRecoveryMetrics',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuDispatchRecommendationService.recommend',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuDispatchLifecycleService.getActiveDispatches',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuDispatchHistoryService.getDispatchHistory',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuIncidentResolutionHistoryService.getIncidentResolutions',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryManagementService.getBusinesses',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryProgressService.getEntries',()=>({default:require('@salesforce/wire-service-jest-util').createApexTestWireAdapter(jest.fn())}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryManagementService.getRecoveryDirectory',()=>({default:jest.fn().mockResolvedValue({items:[],totalCount:0,hasMore:false})}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryManagementService.getRecoveryBusinessDetail',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryManagementService.changeRecoveryStatus',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuFundingDashboardController.getFundingPage',()=>({default:jest.fn().mockResolvedValue({records:[],totalCount:0,totalAmount:0,organizationCount:0})}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryIntelligenceController.askAgent',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuRecoveryProgressService.recordProgress',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuIncidentResolutionService.resolveIncident',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuDispatchApprovalService.approveDispatch',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex/ReskuDispatchLifecycleService.advanceDispatch',()=>({default:jest.fn()}),{virtual:true});
+jest.mock('@salesforce/apex',()=>({refreshApex:jest.fn().mockResolvedValue()}),{virtual:true});
+jest.mock('lightning/confirm',()=>({default:{open:jest.fn()}}),{virtual:true});
+const flush=()=>Promise.resolve().then(()=>Promise.resolve()).then(()=>Promise.resolve());
+async function mount(){const element=createElement('c-resku-command-center',{is:ReskuCommandCenter});document.body.appendChild(element);await flush();return element;}
+beforeEach(()=>jest.useFakeTimers());
+afterEach(()=>{while(document.body.firstChild)document.body.removeChild(document.body.firstChild);jest.clearAllMocks();jest.useRealTimers();});
+test('preserves all tabs and exact recovery order with independent accordions',async()=>{
+    const element=await mount();const panel=element.shadowRoot.querySelector('[aria-label="Business Recovery"]');
+    expect([...panel.querySelectorAll('c-resku-recovery-intelligence,c-resku-recovery-assistance,c-resku-recovery-management,c-resku-funding-matches')].map(node=>node.tagName.toLowerCase())).toEqual(['c-resku-recovery-intelligence','c-resku-recovery-assistance','c-resku-recovery-management','c-resku-funding-matches']);
+    expect(panel.querySelector('[data-section="monitoring"]')).not.toBeNull();
+    for(const label of ['Incident Response','Operational History']) expect(element.shadowRoot.querySelector(`[aria-label="${label}"]`)).not.toBeNull();
+    const button=panel.querySelector('[data-section="management"]');expect(button.tagName).toBe('BUTTON');expect(button.getAttribute('aria-expanded')).toBe('false');
+    button.click();await flush();expect(button.getAttribute('aria-expanded')).toBe('true');
+    const agent=panel.querySelector('c-resku-recovery-intelligence');expect(agent.shadowRoot.querySelector('lightning-button').label).toBe('Open Intelligence');
+    agent.shadowRoot.querySelector('lightning-button').click();await flush();
+    getBusinesses.emit([{businessId:'A',businessName:'A',recoveryStatus:'Not Started'}]);await flush();
+    agent.shadowRoot.querySelector('c-resku-select').dispatchEvent(new CustomEvent('change',{detail:{value:'A'}}));await flush();
+    const labels=[...agent.shadowRoot.querySelectorAll('lightning-button')].map(node=>node.label);
+    expect(labels).toEqual(expect.arrayContaining(['Assess recovery','Review progress','Recommend priorities']));expect(askAgent).not.toHaveBeenCalled();
+});
+test('stage event refreshes metrics and shares one business refresh',async()=>{
+    const element=await mount();getBusinesses.emit([{businessId:'A',businessName:'A',recoveryStatus:'Not Started'}]);await flush();
+    const assistance=element.shadowRoot.querySelector('c-resku-recovery-assistance');
+    const refresh=jest.spyOn(assistance,'refreshBusinesses').mockResolvedValue([{businessId:'A',businessName:'A',recoveryStatus:'Assessment Stage'}]);
+    const agent=element.shadowRoot.querySelector('c-resku-recovery-intelligence');const update=jest.spyOn(agent,'updateBusinessOptions');
+    element.shadowRoot.querySelector('c-resku-recovery-management').dispatchEvent(new CustomEvent('recoveryupdated'));await flush();
+    expect(refresh).toHaveBeenCalledTimes(1);expect(refreshApex).toHaveBeenCalledTimes(1);expect(update).toHaveBeenCalledWith([{businessId:'A',businessName:'A',recoveryStatus:'Assessment Stage'}]);
+    expect(getRecoveryDirectory).toHaveBeenCalledTimes(1);expect(askAgent).not.toHaveBeenCalled();
+});
+test('failed shared refresh reports stale information without claiming stage failure',async()=>{
+    const element=await mount();jest.spyOn(element.shadowRoot.querySelector('c-resku-recovery-assistance'),'refreshBusinesses').mockRejectedValue(new Error('Offline'));
+    element.shadowRoot.querySelector('c-resku-recovery-management').dispatchEvent(new CustomEvent('recoveryupdated'));await flush();
+    expect(element.shadowRoot.querySelector('[role="alert"]').textContent).toContain('Recovery stage saved');
+});
+test('overlapping stage notifications queue one follow-up instead of concurrent refreshes',async()=>{
+    const element=await mount();const assistance=element.shadowRoot.querySelector('c-resku-recovery-assistance');
+    let complete;
+    const refresh=jest.spyOn(assistance,'refreshBusinesses').mockImplementationOnce(()=>new Promise(resolve=>{complete=resolve;})).mockResolvedValue([]);
+    const management=element.shadowRoot.querySelector('c-resku-recovery-management');
+    management.dispatchEvent(new CustomEvent('recoveryupdated'));management.dispatchEvent(new CustomEvent('recoveryupdated'));
+    expect(refresh).toHaveBeenCalledTimes(1);complete([]);await flush();await flush();
+    expect(refresh).toHaveBeenCalledTimes(2);
+});

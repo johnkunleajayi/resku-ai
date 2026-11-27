@@ -1,0 +1,205 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-11-16T16:06:11.000Z",
+    "createdBy": "005aj00000hEZTN",
+    "createdByName": "John Olukunle Ajayi",
+    "createdDate": "2026-11-16T16:06:06.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-11-16T16:06:08.000Z",
+          "deleted": false,
+          "fileName": "classes/ReskuRecoveryManagementService.cls",
+          "fullName": "ReskuRecoveryManagementService",
+          "id": "01paj00000dPljdAAC",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": false,
+          "createdDate": "2026-11-16T16:06:10.000Z",
+          "deleted": false,
+          "fileName": "lwc/reskuCommandCenter",
+          "fullName": "reskuCommandCenter",
+          "id": "0Rbaj000006dwwjCAA",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-11-16T16:06:10.000Z",
+          "deleted": false,
+          "fileName": "lwc/reskuRecoveryManagement",
+          "fullName": "reskuRecoveryManagement",
+          "id": "0Rbaj000006ekzxCAA",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-11-16T16:06:10.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afaj00000rnpnfCAA",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-11-16T16:06:11.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 3,
+    "numberComponentsTotal": 3,
+    "numberFiles": "24",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-11-16T16:06:07.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 33851,
+    "files": [
+      {
+        "fullName": "ReskuRecoveryManagementService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\classes\\ReskuRecoveryManagementService.cls"
+      },
+      {
+        "fullName": "ReskuRecoveryManagementService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\classes\\ReskuRecoveryManagementService.cls-meta.xml"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css.backup154"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css.backup155"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css.backup156"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html.backup154"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html.backup155"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html.backup156"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js-meta.xml"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js.backup154"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js.backup155"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js.backup156"
+      },
+      {
+        "fullName": "reskuRecoveryManagement",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryManagement\\reskuRecoveryManagement.css"
+      },
+      {
+        "fullName": "reskuRecoveryManagement",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryManagement\\reskuRecoveryManagement.html"
+      },
+      {
+        "fullName": "reskuRecoveryManagement",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryManagement\\reskuRecoveryManagement.js"
+      },
+      {
+        "fullName": "reskuRecoveryManagement",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryManagement\\reskuRecoveryManagement.js-meta.xml"
+      }
+    ],
+    "zipFileCount": 20,
+    "deployUrl": "https://orgfarm-7cee962a58-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afaj00000rnpnfCAA%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

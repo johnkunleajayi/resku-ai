@@ -1,0 +1,141 @@
+:host {
+    display: block;
+}
+
+.workspace {
+    background: #fff;
+    border: 1px solid #e5eaf2;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    color: #17243b;
+}
+
+.heading,
+.entry-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.heading h3 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.heading p,
+.notice {
+    color: #718096;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #3972c5 !important;
+}
+
+.tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 9px 12px;
+    border-radius: 20px;
+    background: #e8eef9;
+    color: #285ca8;
+}
+
+.quick-entry {
+    margin-top: 18px;
+    padding: 18px;
+    background: #f5f8ff;
+    border: 1px solid #dce6f4;
+    border-radius: 12px;
+}
+
+.quick-entry-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quick-entry-heading strong {
+    font-size: 14px;
+}
+
+.quick-entry-heading span {
+    color: #3972c5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.quick-entry > p {
+    font-size: 12px;
+    color: #63748d;
+    line-height: 1.6;
+}
+
+.quick-entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.demo-warning {
+    color: #9a5700 !important;
+    font-weight: 600;
+}
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.actions {
+    margin-bottom: 24px;
+}
+
+.entry {
+    background: #f8fbff;
+    border: 1px solid #dce6f4;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.entry p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.entry small {
+    color: #718096;
+}
+
+.notice {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.error {
+    color: #b42318;
+}
+
+@media (max-width: 700px) {
+    .heading {
+        flex-direction: column;
+    }
+
+    .form,
+    .quick-entry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-entry-heading {
+        flex-wrap: wrap;
+    }
+}

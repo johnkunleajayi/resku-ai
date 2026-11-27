@@ -1,0 +1,340 @@
+import { LightningElement, wire } from 'lwc';
+import getDashboardMetrics from '@salesforce/apex/ReskuCommandCenterController.getDashboardMetrics';
+import getPriorityIncidents from '@salesforce/apex/ReskuCommandCenterController.getPriorityIncidents';
+import getResponseTeams from '@salesforce/apex/ReskuCommandCenterController.getResponseTeams';
+import getRecoveryMetrics from '@salesforce/apex/ReskuCommandCenterController.getRecoveryMetrics';
+import getRecommendations from '@salesforce/apex/ReskuDispatchRecommendationService.recommend';
+import approveDispatch from '@salesforce/apex/ReskuDispatchApprovalService.approveDispatch';
+import { refreshApex } from '@salesforce/apex';
+import LightningConfirm from 'lightning/confirm';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+
+export default class ReskuCommandCenter extends LightningElement {
+    approvalInProgress = false;
+
+    async handleApproveClick(event) {
+        if (this.approvalInProgress) {
+            return;
+        }
+
+        const incidentId = event.currentTarget.dataset.incidentId;
+        const teamId = event.currentTarget.dataset.teamId;
+
+        const recommendation = this.recommendations.find(
+            item => item.incidentId === incidentId &&
+                    item.teamId === teamId
+        );
+
+        if (!recommendation) {
+            return;
+        }
+
+        const confirmed = await LightningConfirm.open({
+            label: 'Confirm Response Team Dispatch',
+            message:
+                `Assign ${recommendation.teamName} to ` +
+                `${recommendation.incidentLabel}? ` +
+                'This creates a dispatch record and marks the team Assigned.',
+            variant: 'header',
+            theme: 'warning'
+        });
+
+        if (!confirmed || this.approvalInProgress) {
+            return;
+        }
+
+        this.approvalInProgress = true;
+
+        try {
+            const result = await approveDispatch({
+                incidentId,
+                teamId
+            });
+
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Dispatch Approved',
+                    message: result.message,
+                    variant: 'success'
+                })
+            );
+
+            await Promise.all([
+                refreshApex(this.metricsWireResult),
+                refreshApex(this.incidentsWireResult),
+                refreshApex(this.teamsWireResult),
+                refreshApex(this.recommendationsWireResult)
+            ]);
+        } catch (error) {
+            const message = error?.body?.message ||
+                error?.message ||
+                'Unable to approve dispatch.';
+
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Dispatch Approval Failed',
+                    message,
+                    variant: 'error'
+                })
+            );
+        } finally {
+            this.approvalInProgress = false;
+        }
+    }
+
+    metrics = [
+        { label: 'Active Incidents', value: '...', detail: 'Loading Salesforce data' },
+        { label: 'Available Teams', value: '...', detail: 'Loading Salesforce data' },
+        { label: 'Active Dispatches', value: '...', detail: 'Loading Salesforce data' },
+        { label: 'Affected Businesses', value: '...', detail: 'Loading Salesforce data' }
+    ];
+
+    recommendations = [];
+    recommendationsLoading = true;
+    recommendationsError = false;
+    selectedIncidentId = null;
+
+    @wire(getRecommendations, { incidentId: '$selectedIncidentId' })
+    wiredRecommendations(result) {
+        this.recommendationsWireResult = result;
+        const { data, error } = result;
+        if (data) {
+            this.recommendations = data.map(team => ({
+                key: `${this.selectedIncidentId}-${team.teamId}`,
+                incidentId: this.selectedIncidentId,
+                teamId: team.teamId,
+                teamName: team.teamName,
+                teamType: team.teamType,
+                operatingArea: team.operatingArea,
+                score: team.score,
+                explanation: team.explanation,
+                incidentLabel: this.selectedIncidentLabel
+            }));
+
+            this.recommendationsLoading = false;
+            this.recommendationsError = false;
+        } else if (error) {
+            this.recommendations = [];
+            this.recommendationsLoading = false;
+            this.recommendationsError = true;
+            console.error('ReskuAI recommendations error', error);
+        }
+    }
+
+    get hasRecommendations() {
+        return this.recommendations.length > 0;
+    }
+
+    get selectedIncidentLabel() {
+        const incident = this.incidents.find(
+            item => item.id === this.selectedIncidentId
+        );
+        return incident ? incident.title : 'Selected Incident';
+    }
+    incidents = [];
+    teams = [];
+
+    incidentsLoading = true;
+    teamsLoading = true;
+
+    incidentsError = false;
+    teamsError = false;
+
+    @wire(getDashboardMetrics)
+    wiredMetrics(result) {
+        this.metricsWireResult = result;
+        const { data, error } = result;
+        if (data) {
+            this.metrics = [
+                {
+                    label: 'Active Incidents',
+                    value: String(data.activeIncidents),
+                    detail: 'Unresolved incidents'
+                },
+                {
+                    label: 'Available Teams',
+                    value: String(data.availableTeams),
+                    detail: 'Ready for assignment'
+                },
+                {
+                    label: 'Active Dispatches',
+                    value: String(data.activeDispatches),
+                    detail: 'Not completed'
+                },
+                {
+                    label: 'Affected Businesses',
+                    value: String(data.affectedBusinesses),
+                    detail: 'Registered businesses'
+                }
+            ];
+        } else if (error) {
+            this.metrics = this.metrics.map(item => ({
+                ...item,
+                value: '--',
+                detail: 'Unable to load Salesforce data'
+            }));
+
+            console.error('ReskuAI dashboard metrics error', error);
+        }
+    }
+
+    @wire(getPriorityIncidents)
+    wiredIncidents(result) {
+        this.incidentsWireResult = result;
+        const { data, error } = result;
+        if (data) {
+            this.incidents = data.map(record => {
+                const hasScore =
+                    record.Urgency_Score__c !== null &&
+                    record.Urgency_Score__c !== undefined;
+
+                const score = hasScore
+                    ? Number(record.Urgency_Score__c)
+                    : null;
+
+                let priority = 'NOT ASSESSED';
+                let style = 'badge moderate';
+
+                if (score !== null && score >= 80) {
+                    priority = 'CRITICAL';
+                    style = 'badge critical';
+                } else if (score !== null && score >= 50) {
+                    priority = 'HIGH';
+                    style = 'badge high';
+                } else if (score !== null) {
+                    priority = 'MODERATE';
+                }
+
+                return {
+                    id: record.Id,
+                    title: record.Name && record.Name !== '0'
+                        ? record.Name
+                        : `${record.Incident_Type__c || 'Reported'} Incident`,
+                    location: record.Location__c || 'Location not specified',
+                    priority,
+                    style
+                };
+            });
+
+            this.selectedIncidentId = this.incidents.length
+                ? this.incidents[0].id
+                : null;
+
+            if (!this.selectedIncidentId) {
+                this.recommendations = [];
+                this.recommendationsLoading = false;
+            }
+            this.incidentsLoading = false;
+            this.incidentsError = false;
+        } else if (error) {
+            this.incidents = [];
+            this.selectedIncidentId = this.incidents.length
+                ? this.incidents[0].id
+                : null;
+
+            if (!this.selectedIncidentId) {
+                this.recommendations = [];
+                this.recommendationsLoading = false;
+            }
+            this.incidentsLoading = false;
+            this.incidentsError = true;
+
+            console.error('ReskuAI incidents error', error);
+        }
+    }
+
+    @wire(getResponseTeams)
+    wiredTeams(result) {
+        this.teamsWireResult = result;
+        const { data, error } = result;
+        if (data) {
+            this.teams = data.map(record => {
+                const status = record.Availability__c || 'Unknown';
+
+                return {
+                    id: record.Id,
+                    name: record.Name,
+                    area: record.Operating_Area__c || 'Area not specified',
+                    status: status.toUpperCase(),
+                    style: status === 'Available'
+                        ? 'badge available'
+                        : 'badge assigned'
+                };
+            });
+
+            this.teamsLoading = false;
+            this.teamsError = false;
+        } else if (error) {
+            this.teams = [];
+            this.teamsLoading = false;
+            this.teamsError = true;
+
+            console.error('ReskuAI teams error', error);
+        }
+    }
+
+    get hasIncidents() {
+        return this.incidents.length > 0;
+    }
+
+    get hasTeams() {
+        return this.teams.length > 0;
+    }
+
+    get showEmptyIncidents() {
+        return !this.incidentsLoading &&
+            !this.incidentsError &&
+            !this.hasIncidents;
+    }
+
+    get showEmptyTeams() {
+        return !this.teamsLoading &&
+            !this.teamsError &&
+            !this.hasTeams;
+    }
+
+    recovery = {
+        percentage: 0,
+        total: 0,
+        recovered: 0,
+        remaining: 0,
+        barStyle: 'width: 0%'
+    };
+
+    recoveryLoading = true;
+    recoveryError = false;
+
+    @wire(getRecoveryMetrics)
+    wiredRecovery(result) {
+        this.recoveryWireResult = result;
+        const { data, error } = result;
+        if (data) {
+            const total = Number(data.totalBusinesses || 0);
+            const recovered = Number(data.recoveredBusinesses || 0);
+            const percentage = Number(data.recoveryPercentage || 0);
+
+            this.recovery = {
+                percentage,
+                total,
+                recovered,
+                remaining: Math.max(0, total - recovered),
+                barStyle: `width: ${Math.min(100, Math.max(0, percentage))}%`
+            };
+
+            this.recoveryLoading = false;
+            this.recoveryError = false;
+        } else if (error) {
+            this.recoveryLoading = false;
+            this.recoveryError = true;
+            console.error('ReskuAI recovery metrics error', error);
+        }
+    }
+
+    get recoveryPercentageLabel() {
+        return `${this.recovery.percentage}%`;
+    }
+
+    get hasRecoveryData() {
+        return this.recovery.total > 0;
+    }
+}

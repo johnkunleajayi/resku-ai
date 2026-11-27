@@ -1,0 +1,187 @@
+import { LightningElement, wire } from 'lwc';
+import getDashboardMetrics from '@salesforce/apex/ReskuCommandCenterController.getDashboardMetrics';
+import getPriorityIncidents from '@salesforce/apex/ReskuCommandCenterController.getPriorityIncidents';
+import getResponseTeams from '@salesforce/apex/ReskuCommandCenterController.getResponseTeams';
+import getRecoveryMetrics from '@salesforce/apex/ReskuCommandCenterController.getRecoveryMetrics';
+
+export default class ReskuCommandCenter extends LightningElement {
+    metrics = [
+        { label: 'Active Incidents', value: '...', detail: 'Loading Salesforce data' },
+        { label: 'Available Teams', value: '...', detail: 'Loading Salesforce data' },
+        { label: 'Active Dispatches', value: '...', detail: 'Loading Salesforce data' },
+        { label: 'Affected Businesses', value: '...', detail: 'Loading Salesforce data' }
+    ];
+
+    incidents = [];
+    teams = [];
+
+    incidentsLoading = true;
+    teamsLoading = true;
+
+    incidentsError = false;
+    teamsError = false;
+
+    @wire(getDashboardMetrics)
+    wiredMetrics({ data, error }) {
+        if (data) {
+            this.metrics = [
+                {
+                    label: 'Active Incidents',
+                    value: String(data.activeIncidents),
+                    detail: 'Unresolved incidents'
+                },
+                {
+                    label: 'Available Teams',
+                    value: String(data.availableTeams),
+                    detail: 'Ready for assignment'
+                },
+                {
+                    label: 'Active Dispatches',
+                    value: String(data.activeDispatches),
+                    detail: 'Not completed'
+                },
+                {
+                    label: 'Affected Businesses',
+                    value: String(data.affectedBusinesses),
+                    detail: 'Registered businesses'
+                }
+            ];
+        } else if (error) {
+            this.metrics = this.metrics.map(item => ({
+                ...item,
+                value: '--',
+                detail: 'Unable to load Salesforce data'
+            }));
+
+            console.error('ReskuAI dashboard metrics error', error);
+        }
+    }
+
+    @wire(getPriorityIncidents)
+    wiredIncidents({ data, error }) {
+        if (data) {
+            this.incidents = data.map(record => {
+                const score = Number(record.Urgency_Score__c || 0);
+
+                let priority = 'MODERATE';
+                let style = 'badge moderate';
+
+                if (score >= 80) {
+                    priority = 'CRITICAL';
+                    style = 'badge critical';
+                } else if (score >= 50) {
+                    priority = 'HIGH';
+                    style = 'badge high';
+                }
+
+                return {
+                    id: record.Id,
+                    title: record.Name,
+                    location: record.Location__c || 'Location not specified',
+                    priority,
+                    style
+                };
+            });
+
+            this.incidentsLoading = false;
+            this.incidentsError = false;
+        } else if (error) {
+            this.incidents = [];
+            this.incidentsLoading = false;
+            this.incidentsError = true;
+
+            console.error('ReskuAI incidents error', error);
+        }
+    }
+
+    @wire(getResponseTeams)
+    wiredTeams({ data, error }) {
+        if (data) {
+            this.teams = data.map(record => {
+                const status = record.Availability__c || 'Unknown';
+
+                return {
+                    id: record.Id,
+                    name: record.Name,
+                    area: record.Operating_Area__c || 'Area not specified',
+                    status: status.toUpperCase(),
+                    style: status === 'Available'
+                        ? 'badge available'
+                        : 'badge assigned'
+                };
+            });
+
+            this.teamsLoading = false;
+            this.teamsError = false;
+        } else if (error) {
+            this.teams = [];
+            this.teamsLoading = false;
+            this.teamsError = true;
+
+            console.error('ReskuAI teams error', error);
+        }
+    }
+
+    get hasIncidents() {
+        return this.incidents.length > 0;
+    }
+
+    get hasTeams() {
+        return this.teams.length > 0;
+    }
+
+    get showEmptyIncidents() {
+        return !this.incidentsLoading &&
+            !this.incidentsError &&
+            !this.hasIncidents;
+    }
+
+    get showEmptyTeams() {
+        return !this.teamsLoading &&
+            !this.teamsError &&
+            !this.hasTeams;
+    }
+
+    recovery = {
+        percentage: 0,
+        total: 0,
+        recovered: 0,
+        remaining: 0,
+        barStyle: 'width: 0%'
+    };
+
+    recoveryLoading = true;
+    recoveryError = false;
+
+    @wire(getRecoveryMetrics)
+    wiredRecovery({ data, error }) {
+        if (data) {
+            const total = Number(data.totalBusinesses || 0);
+            const recovered = Number(data.recoveredBusinesses || 0);
+            const percentage = Number(data.recoveryPercentage || 0);
+
+            this.recovery = {
+                percentage,
+                total,
+                recovered,
+                remaining: Math.max(0, total - recovered),
+                barStyle: `width: ${Math.min(100, Math.max(0, percentage))}%`
+            };
+
+            this.recoveryLoading = false;
+            this.recoveryError = false;
+        } else if (error) {
+            this.recoveryLoading = false;
+            this.recoveryError = true;
+            console.error('ReskuAI recovery metrics error', error);
+        }
+    }
+
+    get recoveryPercentageLabel() {
+        return `${this.recovery.percentage}%`;
+    }
+
+    get hasRecoveryData() {
+        return this.recovery.total > 0;
+    }
+}

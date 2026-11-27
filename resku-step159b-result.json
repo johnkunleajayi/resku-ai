@@ -1,0 +1,415 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-11-16T16:15:15.000Z",
+    "createdBy": "005aj00000hEZTN",
+    "createdByName": "John Olukunle Ajayi",
+    "createdDate": "2026-11-16T16:15:01.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Affected_Business__c",
+          "id": "00Naj00006MIsLcEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Assistance_Type__c",
+          "id": "00Naj00006MIsLdEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Assistance_Value__c",
+          "id": "00Naj00006MIsLeEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Evidence_Reference__c",
+          "id": "00Naj00006MIsLfEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Outstanding_Needs__c",
+          "id": "00Naj00006MIsLgEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Progress_Notes__c",
+          "id": "00Naj00006MIsLhEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Recorded_At__c",
+          "id": "00Naj00006MIsLiEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Recorded_By__c",
+          "id": "00Naj00006MIsLjEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:10.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c.Recovery_Stage__c",
+          "id": "00Naj00006MIsLkEAL",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-11-16T16:15:11.000Z",
+          "deleted": false,
+          "fileName": "classes/ReskuRecoveryManagementService.cls",
+          "fullName": "ReskuRecoveryManagementService",
+          "id": "01paj00000dPljdAAC",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:11.000Z",
+          "deleted": false,
+          "fileName": "classes/ReskuRecoveryProgressService.cls",
+          "fullName": "ReskuRecoveryProgressService",
+          "id": "01paj00000dPnALAA0",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": false,
+          "createdDate": "2026-11-16T16:15:14.000Z",
+          "deleted": false,
+          "fileName": "lwc/reskuCommandCenter",
+          "fullName": "reskuCommandCenter",
+          "id": "0Rbaj000006dwwjCAA",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:14.000Z",
+          "deleted": false,
+          "fileName": "lwc/reskuRecoveryAssistance",
+          "fullName": "reskuRecoveryAssistance",
+          "id": "0Rbaj000006elETCAY",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomObject",
+          "created": true,
+          "createdDate": "2026-11-16T16:15:14.000Z",
+          "deleted": false,
+          "fileName": "objects/Resku_Recovery_Progress__c.object",
+          "fullName": "Resku_Recovery_Progress__c",
+          "id": "01Iaj00000GUggXEAT",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-11-16T16:15:14.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/ReskuAI_Administrator.permissionset",
+          "fullName": "ReskuAI_Administrator",
+          "id": "0PSaj00000iena9GAA",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-11-16T16:15:14.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afaj00000rn76iCAA",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-11-16T16:15:15.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 15,
+    "numberComponentsTotal": 15,
+    "numberFiles": "30",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-11-16T16:15:05.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 37668,
+    "files": [
+      {
+        "fullName": "ReskuRecoveryManagementService",
+        "type": "ApexClass",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\classes\\ReskuRecoveryManagementService.cls"
+      },
+      {
+        "fullName": "ReskuRecoveryManagementService",
+        "type": "ApexClass",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\classes\\ReskuRecoveryManagementService.cls-meta.xml"
+      },
+      {
+        "fullName": "ReskuRecoveryProgressService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\classes\\ReskuRecoveryProgressService.cls"
+      },
+      {
+        "fullName": "ReskuRecoveryProgressService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\classes\\ReskuRecoveryProgressService.cls-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Affected_Business__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Affected_Business__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Assistance_Type__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Assistance_Type__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Assistance_Value__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Assistance_Value__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Evidence_Reference__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Evidence_Reference__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Outstanding_Needs__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Outstanding_Needs__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Progress_Notes__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Progress_Notes__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Recorded_At__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Recorded_At__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Recorded_By__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Recorded_By__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c.Recovery_Stage__c",
+        "type": "CustomField",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\fields\\Recovery_Stage__c.field-meta.xml"
+      },
+      {
+        "fullName": "Resku_Recovery_Progress__c",
+        "type": "CustomObject",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\objects\\Resku_Recovery_Progress__c\\Resku_Recovery_Progress__c.object-meta.xml"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css.backup154"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css.backup155"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.css.backup156"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html.backup154"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html.backup155"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.html.backup156"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js-meta.xml"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js.backup154"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js.backup155"
+      },
+      {
+        "fullName": "reskuCommandCenter",
+        "type": "LightningComponentBundle",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuCommandCenter\\reskuCommandCenter.js.backup156"
+      },
+      {
+        "fullName": "reskuRecoveryAssistance",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryAssistance\\reskuRecoveryAssistance.css"
+      },
+      {
+        "fullName": "reskuRecoveryAssistance",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryAssistance\\reskuRecoveryAssistance.html"
+      },
+      {
+        "fullName": "reskuRecoveryAssistance",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryAssistance\\reskuRecoveryAssistance.js"
+      },
+      {
+        "fullName": "reskuRecoveryAssistance",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\lwc\\reskuRecoveryAssistance\\reskuRecoveryAssistance.js-meta.xml"
+      },
+      {
+        "fullName": "ReskuAI_Administrator",
+        "type": "PermissionSet",
+        "state": "Changed",
+        "filePath": "C:\\reskuai\\force-app\\main\\default\\permissionsets\\ReskuAI_Administrator.permissionset-meta.xml"
+      }
+    ],
+    "zipFileCount": 24,
+    "deployUrl": "https://orgfarm-7cee962a58-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afaj00000rn76iCAA%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

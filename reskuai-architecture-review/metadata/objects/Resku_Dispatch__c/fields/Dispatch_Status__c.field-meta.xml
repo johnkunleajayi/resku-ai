@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dispatch_Status__c</fullName>
+    <label>Dispatch Status</label>
+    <type>Picklist</type>
+<valueSet><valueSetDefinition>
+<sorted>false</sorted>
+<value><fullName>Assigned</fullName><default>true</default><label>Assigned</label></value>
+<value><fullName>En Route</fullName><default>false</default><label>En Route</label></value>
+<value><fullName>On Site</fullName><default>false</default><label>On Site</label></value>
+<value><fullName>Completed</fullName><default>false</default><label>Completed</label></value>
+</valueSetDefinition></valueSet>
+</CustomField>

@@ -1,0 +1,633 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 11-18-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <main class="workspace">
+        <header class="header" aria-label="ReskuAI Command Center branding">
+            <div class="brand-masthead">
+                <div class="brand-logo-frame">
+                    <img class="brand-logo" src="/resource/reskuLogo" alt="ReskuAI logo" />
+                </div>
+                <p class="brand-overline">RESKUAI <span aria-hidden="true">/</span> OPERATIONS CENTER</p>
+                <h1>Crisis Response Command Center</h1>
+                <p class="subtitle">Protecting Lives. Preserving Livelihoods. Accelerating Recovery.</p>
+                <div class="brand-accent" aria-hidden="true"></div>
+            </div>
+        </header>
+
+        <section class="hero" aria-label="Command Center mission">
+            <div class="hero-content">
+                <p class="eyebrow">INTELLIGENT CRISIS RESPONSE</p>
+                <h2>Respond faster. <span class="hero-emphasis">Recover stronger.</span></h2>
+                <p>One command center for incidents, response teams, business impact and recovery.</p>
+            </div>
+            <div class="hero-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
+
+        <section class="metrics">
+            <template for:each={metrics} for:item="item">
+                <article class="metric" key={item.label}>
+                    <p>{item.label}</p>
+                    <strong>{item.value}</strong>
+                    <span>{item.detail}</span>
+                </article>
+            </template>
+        </section>
+
+                <!-- Command Center primary navigation -->
+        <nav class="resku-tab-navigation" aria-label="Command Center sections">
+            <button
+                type="button"
+                class="resku-tab-button"
+                data-tab="incident"
+                aria-pressed={incidentTabSelected}
+                onclick={handleTabChange}>
+                Incident Response
+            </button>
+
+            <button
+                type="button"
+                class="resku-tab-button"
+                data-tab="recovery"
+                aria-pressed={recoveryTabSelected}
+                onclick={handleTabChange}>
+                Business Recovery
+            </button>
+
+            <button
+                type="button"
+                class="resku-tab-button"
+                data-tab="history"
+                aria-pressed={historyTabSelected}
+                onclick={handleTabChange}>
+                Operational History
+            </button>
+        </nav>
+
+        <!-- Incident Response -->
+        <div id="resku-incident-panel" class={incidentTabClass} role="region" aria-label="Incident Response">
+        <section class="columns">
+            
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="priority"
+        aria-expanded={priorityExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Priority Incidents</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={priorityBodyClass}>
+<article class="panel">
+                <p class="eyebrow">INCIDENT INTELLIGENCE</p>
+                <h3>Priority Incidents</h3>
+
+                <template lwc:if={incidentsLoading}>
+                    <p>Loading incidents...</p>
+                </template>
+
+                <template lwc:elseif={incidentsError}>
+                    <p>Unable to load incidents.</p>
+                </template>
+
+                <template lwc:elseif={showEmptyIncidents}>
+                    <p>No incidents reported yet.</p>
+                </template>
+
+                <template lwc:else>
+                    <div class="resku-incident-tools">
+    <lightning-input
+        type="search"
+        label="Search incidents"
+        placeholder="Search incident number or location"
+        value={incidentSearch}
+        onchange={handleIncidentSearch}>
+    </lightning-input>
+
+    <lightning-combobox
+        label="Incident status"
+        value={incidentStatusFilter}
+        options={incidentFilterOptions}
+        onchange={handleIncidentStatusFilter}>
+    </lightning-combobox>
+</div>
+
+<p class="resku-incident-count">
+    Showing {filteredIncidentCount} of {totalIncidentCount} incidents
+</p>
+
+<template lwc:if={hasFilteredIncidents}>
+    <div class="resku-incident-list">
+        <template for:each={filteredIncidentRecords} for:item="item">
+            <button
+                key={item.id}
+                type="button"
+                class={item.cardClass}
+                data-id={item.id}
+                aria-pressed={item.selected}
+                onclick={handleSelectIncident}>
+                <span class="resku-incident-choice-heading">
+                    <strong>{item.title}</strong>
+                    <span class={item.style}>{item.priority}</span>
+                </span>
+                <span class="resku-incident-choice-location">{item.location}</span>
+                <span class="resku-incident-choice-type">{item.type}</span>
+            </button>
+        </template>
+    </div>
+</template>
+<template lwc:else>
+    <p>No incidents match your search or filter.</p>
+</template>
+                </template>
+            </article>
+    </div>
+</section>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="teams"
+        aria-expanded={teamsExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Response Teams</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={teamsBodyClass}>
+<article class="panel">
+                <p class="eyebrow">RESOURCE READINESS</p>
+                <h3>Response Teams</h3>
+
+                <template lwc:if={teamsLoading}>
+                    <p>Loading response teams...</p>
+                </template>
+
+                <template lwc:elseif={teamsError}>
+                    <p>Unable to load response teams.</p>
+                </template>
+
+                <template lwc:elseif={showEmptyTeams}>
+                    <p>No response teams registered yet.</p>
+                </template>
+
+                <template lwc:else>
+                    <template for:each={teams} for:item="item">
+                        <div class="entry" key={item.id}>
+                            <div>
+                                <strong>{item.name}</strong>
+                                <p>{item.area}</p>
+                            </div>
+                            <span class={item.style}>{item.status}</span>
+                        </div>
+                    </template>
+                </template>
+            </article>
+    </div>
+</section>
+        </section>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="recommendations"
+        aria-expanded={recommendationsExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Dispatch Recommendations</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={recommendationsBodyClass}>
+<section class="recommendations">
+            <div class="recommendation-heading">
+                <div>
+                    <p class="eyebrow">INTELLIGENT RESOURCE MATCHING</p>
+                    <h3>Dispatch Recommendations</h3>
+                    <p>
+                        Recommended response teams based on incident type,
+                        operating area and availability.
+                    </p>
+                </div>
+                <span class="recommendation-label">HUMAN APPROVAL REQUIRED</span>
+            </div>
+
+            <template lwc:if={recommendationsLoading}>
+                <p>Evaluating available response teams...</p>
+            </template>
+
+            <template lwc:elseif={recommendationsError}>
+                <p>Unable to load dispatch recommendations.</p>
+            </template>
+
+            <template lwc:elseif={hasRecommendations}>
+                <template for:each={recommendations} for:item="item">
+                    <article class="recommendation-card" key={item.key}>
+                        <div class="recommendation-main">
+                            <p class="eyebrow">RECOMMENDED RESPONSE TEAM</p>
+                            <h3>{item.teamName}</h3>
+                            <p>{item.teamType} | {item.operatingArea}</p>
+                            <p class="recommendation-reason">
+                                {item.explanation}
+                            </p>
+                            <p class="recommendation-incident">
+                                Incident: {item.incidentLabel}
+                            </p>
+                        </div>
+
+                        <div class="recommendation-score">
+                            <strong>{item.score}</strong>
+                            <span>MATCH SCORE / 100</span>
+                            <lightning-button
+                                label="Approve Dispatch"
+                                variant="brand"
+                                data-incident-id={item.incidentId}
+                                data-team-id={item.teamId}
+                                onclick={handleApproveClick}
+                                disabled={approvalInProgress}
+                                class="dispatch-button">
+                            </lightning-button>
+                        </div>
+                    </article>
+                </template>
+            </template>
+
+            <template lwc:else>
+                <p>No eligible response team recommendations currently available.</p>
+            </template>
+
+            <p class="recommendation-notice">
+                Recommendations are advisory only. No dispatch is created
+                automatically. Verify team readiness and obtain human
+                approval before assignment.
+            </p>
+        </section>
+    </div>
+</section>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="dispatch"
+        aria-expanded={dispatchExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Dispatch Lifecycle Management</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={dispatchBodyClass}>
+<section class="dispatch-operations">
+            <div class="dispatch-heading">
+                <div>
+                    <p class="eyebrow">LIVE DISPATCH OPERATIONS</p>
+                    <h3>Dispatch Lifecycle Management</h3>
+                    <p>
+                        Track response teams from assignment through
+                        completion, with operator-confirmed transitions.
+                    </p>
+                </div>
+                <span class="dispatch-operations-label">
+                    HUMAN-CONTROLLED
+                </span>
+            </div>
+
+            <template lwc:if={dispatchesLoading}>
+                <p>Loading active dispatches...</p>
+            </template>
+
+            <template lwc:elseif={dispatchesError}>
+                <p>Unable to load dispatch records.</p>
+            </template>
+
+            <template lwc:elseif={hasActiveDispatches}>
+                <template for:each={activeDispatches} for:item="item">
+                    <article class="dispatch-operation-card" key={item.dispatchId}>
+                        <div class="dispatch-operation-main">
+                            <p class="eyebrow">ACTIVE RESPONSE ASSIGNMENT</p>
+                            <h3>{item.teamName}</h3>
+                            <p>{item.incidentLabel}</p>
+                            <p>{item.incidentLocation}</p>
+                            <p class="dispatch-operation-time">
+                                Dispatched:
+                                <lightning-formatted-date-time
+                                    value={item.dispatchedAt}
+                                    year="numeric"
+                                    month="short"
+                                    day="2-digit"
+                                    hour="2-digit"
+                                    minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </p>
+                        </div>
+
+                        <div class="dispatch-operation-action">
+                            <span class="dispatch-status">
+                                {item.status}
+                            </span>
+                            <lightning-button
+                                label={item.actionLabel}
+                                variant="brand"
+                                data-dispatch-id={item.dispatchId}
+                                data-next-status={item.nextStatus}
+                                onclick={handleAdvanceDispatch}
+                                disabled={dispatchTransitionInProgress}>
+                            </lightning-button>
+                        </div>
+                    </article>
+                </template>
+            </template>
+
+            <template lwc:else>
+                <p>No active dispatches. Completed assignments are excluded.</p>
+            </template>
+
+            <p class="dispatch-operation-notice">
+                Every transition requires operator confirmation.
+                Completing a dispatch does not automatically resolve
+                the incident.
+            </p>
+        </section>
+    </div>
+</section>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="resolution"
+        aria-expanded={resolutionExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Incident Resolution</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={resolutionBodyClass}>
+<section class="resku-resolution-panel">
+            <p class="eyebrow">HUMAN-APPROVED INCIDENT CLOSURE</p>
+            <h3>Incident Resolution</h3>
+            <p>Close an incident only after all dispatches are completed. Business recovery continues separately.</p>
+            <template lwc:if={selectedIncidentId}>
+                <p class="resku-resolution-target">Selected incident: <strong>{selectedIncidentLabel}</strong></p>
+                <p class="resku-resolution-status">Salesforce status: <strong>{selectedIncidentStatus}</strong></p>
+                <template lwc:if={selectedIncidentIsResolved}>
+                    <div class="resku-resolution-complete" role="status">
+                        <p class="resku-resolution-complete-title">Incident Resolved</p>
+                        <template lwc:if={selectedResolutionHasTime}>
+                            <p>Resolved at: <lightning-formatted-date-time value={selectedResolutionRecord.resolvedAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit" second="2-digit"></lightning-formatted-date-time></p>
+                        </template>
+                        <template lwc:else><p>Resolution timestamp unavailable.</p></template>
+                        <p>Resolved by: {selectedResolutionOperator}</p>
+                        <p class="resku-resolution-notes-label">Resolution notes</p>
+                        <p class="resku-resolution-notes-value">{selectedResolutionNotes}</p>
+                        <p>Business recovery continues independently.</p>
+                    </div>
+                </template>
+                <template lwc:else>
+                <lightning-textarea label="Resolution notes" value={resolutionNotes}
+                    onchange={handleResolutionNotes} placeholder="Describe the response outcome and why the incident can be closed..."
+                    max-length="32000" required></lightning-textarea>
+                <div class="resku-resolution-action">
+                    <lightning-button variant="brand" label="Resolve Incident"
+                        onclick={handleResolveIncident} disabled={resolutionInProgress}></lightning-button>
+                </div>
+                <p class="resku-resolution-hint">At least 10 characters required. Salesforce records the resolution time and operator.</p>
+                </template>
+            </template>
+            <template lwc:else>
+                <p>No unresolved incidents to close.</p>
+            </template>
+        </section>
+    </div>
+</section>
+        </div>
+
+        <!-- Business Recovery -->
+        <div id="resku-recovery-panel" class={recoveryTabClass} role="region" aria-label="Business Recovery">
+            <c-resku-recovery-intelligence></c-resku-recovery-intelligence>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="assistance"
+        aria-expanded={assistanceExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Recovery Assistance</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={assistanceBodyClass}>
+        <c-resku-recovery-assistance></c-resku-recovery-assistance>
+    </div>
+</section>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="management"
+        aria-expanded={managementExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Recovery Management</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={managementBodyClass}>
+        <c-resku-recovery-management></c-resku-recovery-management>
+    </div>
+</section>
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="monitoring"
+        aria-expanded={monitoringExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Recovery Monitoring</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={monitoringBodyClass}>
+<section class="recovery">
+            <div>
+                <p class="eyebrow">BUSINESS RESILIENCE</p>
+                <h3>Recovery Monitoring</h3>
+                <p>Live business recovery progress from Salesforce.</p>
+
+                <template lwc:if={recoveryLoading}>
+                    <p>Loading recovery data...</p>
+                </template>
+
+                <template lwc:elseif={recoveryError}>
+                    <p>Unable to load recovery data.</p>
+                </template>
+
+                <template lwc:elseif={hasRecoveryData}>
+                    <p>
+                        Recovered: {recovery.recovered} |
+                        Still recovering: {recovery.remaining} |
+                        Total affected: {recovery.total}
+                    </p>
+                    <div class="recovery-progress"
+                         role="progressbar"
+                         aria-label="Business recovery progress"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow={recovery.percentage}>
+                        <div class="recovery-progress-fill"
+                             style={recovery.barStyle}></div>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <p>No recovery data yet.</p>
+                </template>
+            </div>
+
+            <div class="recovery-value">
+                <template lwc:if={recoveryLoading}>
+                    <strong>...</strong>
+                    <span>Loading</span>
+                </template>
+                <template lwc:elseif={recoveryError}>
+                    <strong>--</strong>
+                    <span>Data unavailable</span>
+                </template>
+                <template lwc:else>
+                    <strong>{recoveryPercentageLabel}</strong>
+                    <span>Actual recovery rate</span>
+                </template>
+            </div>
+        </section>
+    </div>
+</section>
+        </div>
+
+        <!-- Operational History -->
+        <div id="resku-history-panel" class={historyTabClass} role="region" aria-label="Operational History">
+<section class="resku-collapse-card">
+    <button
+        type="button"
+        class="resku-collapse-toggle"
+        data-section="history"
+        aria-expanded={historyExpanded}
+        onclick={handleToggleSection}>
+        <span class="resku-collapse-title">Incident Response &amp; Recovery Report</span>
+        <span class="resku-collapse-chevron" aria-hidden="true"></span>
+    </button>
+    <div class={historyBodyClass}>
+<section class="resku-history-panel">
+            <div class="resku-history-heading">
+                <div>
+                    <p class="eyebrow">DISPATCH ACCOUNTABILITY</p>
+                    <h3>Incident Response &amp; Recovery Report</h3>
+                    <p>Completed assignments remain available for review.</p>
+                </div>
+                <lightning-button label="Find Dispatches" variant="brand-outline" onclick={handleToggleHistory}></lightning-button>
+            </div>
+            <template lwc:if={historyLoading}>
+                <p>Loading dispatch history...</p>
+            </template>
+            <template lwc:elseif={historyError}>
+                <p>Unable to load dispatch history. Check Apex access and object permissions.</p>
+            </template>
+            <template lwc:else>
+                <template lwc:if={hasLatestCompletedDispatch}>
+                    <div class="resku-latest-card">
+                        <div>
+                            <span class="resku-history-tag">LATEST COMPLETED DISPATCH</span>
+                            <h3>{latestCompletedDispatch.storyLabel}</h3>
+                            <p>Response team: {latestCompletedDispatch.teamName}</p>
+                            <p>{latestCompletedDispatch.incidentLabel}: {latestCompletedDispatch.incidentLocation}</p>
+                            <template lwc:if={latestCompletedDispatch.completedAt}>
+                                <p>Completed: <lightning-formatted-date-time value={latestCompletedDispatch.completedAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></p>
+                            </template>
+                            <template lwc:else>
+                                <p>Completion time not recorded (legacy dispatch).</p>
+                            </template>
+                        </div>
+                        <lightning-button label="View Timeline" data-dispatch-id={latestCompletedDispatch.dispatchId} onclick={handleSelectHistory}></lightning-button>
+                    </div>
+                </template>
+                <template lwc:else><p>No completed dispatches found in the most recent 100 records.</p></template>
+                <template lwc:if={historyOpen}>
+                    <div class="resku-history-browser">
+                        <lightning-input type="search" label="Search dispatches" placeholder="Dispatch, incident, location, team or status" value={historySearch} onchange={handleHistorySearch}></lightning-input>
+                        <p class="resku-history-hint">Searches the 100 most recently updated dispatches.</p>
+                        <template lwc:if={hasFilteredHistory}>
+                            <div class="resku-history-results">
+                                <template for:each={filteredHistory} for:item="item">
+                                    <article key={item.dispatchId} class="resku-history-result">
+                                        <div><strong>{item.storyLabel}</strong><p>{item.incidentType} | {item.teamName} | {item.status}</p></div>
+                                        <lightning-button label="Timeline" data-dispatch-id={item.dispatchId} onclick={handleSelectHistory}></lightning-button>
+                                    </article>
+                                </template>
+                            </div>
+                        </template>
+                        <template lwc:else><p>No dispatches match this search.</p></template>
+                    </div>
+                </template>
+                <template lwc:if={hasSelectedHistory}>
+                    <div class="resku-timeline">
+                        <p class="eyebrow">INCIDENT RESPONSE &amp; BUSINESS RECOVERY REPORT</p>
+                        <h3>{selectedHistory.storyLabel}</h3>
+                        <p>Incident: {selectedHistory.incidentLabel} | Type: {selectedHistory.incidentType} | Incident status: {selectedHistory.incidentStatus}</p>
+                        <p>Location: {selectedHistory.incidentLocation}</p>
+                        <p>Response team: {selectedHistory.teamName} | Dispatch status: {selectedHistory.status}</p>
+                        <template lwc:if={selectedHistory.incidentDescription}>
+                            <div class="resku-story-note"><strong>Incident description</strong><p>{selectedHistory.incidentDescription}</p></div>
+                        </template>
+                        <template lwc:if={selectedHistory.resolutionNotes}>
+                            <div class="resku-story-note"><strong>Recorded incident resolution</strong><p>{selectedHistory.resolutionNotes}</p></div>
+                        </template>
+                        <template lwc:if={selectedHistory.businesses.length}>
+                            <template for:each={selectedHistory.businesses} for:item="business">
+                                <article key={business.businessId} class="resku-story-business">
+                                    <h3>{business.businessName}</h3>
+                                    <p>{business.location}</p>
+                                    <div class="resku-story-grid">
+                                        <div><small>Business recovery stage</small><strong>{business.recoveryStatus}</strong></div>
+                                        <div><small>Assessment status</small><strong>{business.assessmentStatus}</strong></div>
+                                        <div><small>Estimated loss (NGN)</small><lightning-formatted-number value={business.estimatedLoss} maximum-fraction-digits="0"></lightning-formatted-number></div>
+                                        <div><small>Recovery cost estimate (NGN)</small><lightning-formatted-number value={business.recoveryCost} maximum-fraction-digits="0"></lightning-formatted-number></div>
+                                        <div><small>Business interruption (days)</small><strong>{business.interruptionDays}</strong></div>
+                                        <div><small>Recorded progress entries</small><strong>{business.progressCount}</strong></div>
+                                    </div>
+                                    <template lwc:if={business.damage}><p><strong>Reported damage:</strong> {business.damage}</p></template>
+                                    <template lwc:if={business.immediateNeeds}><p><strong>Immediate needs:</strong> {business.immediateNeeds}</p></template>
+                                    <template lwc:if={business.assistanceUrgency}><p><strong>Assistance urgency:</strong> {business.assistanceUrgency}</p></template>
+                                    <template lwc:if={business.assistanceReceived}><p><strong>Assistance reported received:</strong> {business.assistanceReceived}</p></template>
+                                    <template lwc:if={business.challenges}><p><strong>Recovery challenges:</strong> {business.challenges}</p></template>
+                                    <template lwc:if={business.additionalSupport}><p><strong>Additional support requested:</strong> {business.additionalSupport}</p></template>
+                                    <template lwc:if={business.latestRecoveryStage}><p><strong>Latest progress stage:</strong> {business.latestRecoveryStage}</p></template>
+                                    <template lwc:if={business.latestProgressNotes}><p><strong>Latest progress notes:</strong> {business.latestProgressNotes}</p></template>
+                                    <template lwc:if={business.outstandingNeeds}><p><strong>Outstanding needs:</strong> {business.outstandingNeeds}</p></template>
+                                    <template lwc:if={business.latestEvidence}><p><strong>Evidence reference:</strong> {business.latestEvidence}</p></template>
+                                    <p class="resku-story-caution">Recovery stages and assessments reflect recorded Salesforce information; dispatch completion is not independent proof of business recovery.</p>
+                                </article>
+                            </template>
+                        </template>
+                        <template lwc:else><p>No affected business is linked to this incident. Business impact cannot be attributed from dispatch information alone.</p></template>
+                        <p class="eyebrow">DISPATCH AUDIT TRAIL</p>
+                        <h3>{selectedHistory.teamName}</h3>
+                        <p>{selectedHistory.incidentLabel}  -  {selectedHistory.status}</p>
+                        <ol class="resku-timeline-list">
+                            <template for:each={selectedTimeline} for:item="stage">
+                                <li key={stage.key} class={stage.styleClass}>
+                                    <strong>{stage.status}</strong>
+                                    <template lwc:if={stage.hasTime}>
+                                        <p><lightning-formatted-date-time value={stage.occurredAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit" second="2-digit"></lightning-formatted-date-time></p>
+                                    </template>
+                                    <template lwc:else><p>Timestamp unavailable</p></template>
+                                    <p>Operator: {stage.operatorName}</p>
+                                    <p>{stage.note}</p>
+                                </li>
+                            </template>
+                        </ol>
+                    </div>
+                </template>
+            </template>
+        </section>
+    </div>
+</section>
+        </div>
+
+        <footer>
+            RESKUAI - INTELLIGENT CRISIS RESPONSE &amp; BUSINESS RESILIENCE
+        </footer>
+    </main>
+</template>

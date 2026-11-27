@@ -1,0 +1,234 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 11-17-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+
+<template>
+    <div class="site">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="ReskuAI Home">
+                <img
+                    src={logoUrl}
+                    alt="ReskuAI — Recover, Rebuild, Thrive"
+                    class="brand-logo"
+                />
+            </a>
+
+            <a class="back-link" href="/">
+                ← BACK TO HOME
+            </a>
+        </header>
+
+        <main>
+            <section class="hero">
+                <img
+                    src={floodImage}
+                    alt="Flooding in a modern commercial district"
+                    class="hero-image"
+                />
+
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content">
+                    <p class="eyebrow">
+                        RESKUAI / RECOVERY SUPPORT
+                    </p>
+
+                    <h1>
+                        YOUR BUSINESS<br/>
+                        DESERVES A<br/>
+                        <em>WAY FORWARD.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        Flood. Fire. Unexpected disruption.
+                        Whatever happened, your recovery
+                        journey begins with being heard.
+                    </p>
+
+                    <a href="#assessment" class="primary">
+                        GET STARTED <span>↗</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="intro">
+                <p class="kicker">
+                    THE FIRST STEP TOWARD RECOVERY
+                </p>
+
+                <h2>
+                    YOU'VE BUILT TOO MUCH<br/>
+                    <span>TO GIVE UP NOW.</span>
+                </h2>
+
+                <p>
+                    Tell us what happened to your business,
+                    the challenges you're facing, and the
+                    support you need. ReskuAI helps structure
+                    your recovery assessment so your needs
+                    can be better understood.
+                </p>
+            </section>
+
+            <section class="visual-section">
+                <div class="visual-image">
+                    <img
+                        src={impactImage}
+                        alt="Business owner assessing property damage"
+                        loading="lazy"
+                    />
+                </div>
+
+                <div class="visual-copy">
+                    <p class="eyebrow">
+                        YOUR STORY MATTERS
+                    </p>
+
+                    <h2>
+                        EVERY BUSINESS<br/>
+                        HAS A STORY<br/>
+                        <em>WORTH SAVING.</em>
+                    </h2>
+
+                    <p>
+                        Behind every business are people,
+                        livelihoods, investments, and dreams.
+                        Understanding the impact is where
+                        meaningful recovery planning begins.
+                    </p>
+                </div>
+            </section>
+
+            <section class="process">
+                <p class="kicker">HOW IT WORKS</p>
+
+                <h2>
+                    THREE STEPS.<br/>
+                    <span>ONE WAY FORWARD.</span>
+                </h2>
+
+                <div class="steps">
+                    <article>
+                        <span class="number">01</span>
+
+                        <h3>SHARE YOUR STORY.</h3>
+
+                        <p>
+                            Tell us about your business
+                            and the incident that affected it.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span class="number">02</span>
+
+                        <h3>ASSESS THE IMPACT.</h3>
+
+                        <p>
+                            Identify damage, operational
+                            disruption, and recovery needs.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span class="number">03</span>
+
+                        <h3>TAKE THE NEXT STEP.</h3>
+
+                        <p>
+                            Submit your assessment so
+                            your recovery needs can be recorded
+                            and reviewed.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="checklist">
+                <div>
+                    <p class="kicker">BEFORE YOU BEGIN</p>
+
+                    <h2>
+                        WHAT YOU'LL<br/>
+                        <span>NEED TO SHARE.</span>
+                    </h2>
+                </div>
+
+                <ul>
+                    <li>YOUR BUSINESS DETAILS</li>
+                    <li>THE INCIDENT AND DAMAGE SUFFERED</li>
+                    <li>HOW OPERATIONS HAVE BEEN AFFECTED</li>
+                    <li>YOUR IMMEDIATE RECOVERY NEEDS</li>
+                    <li>YOUR BUSINESS CONTACT EMAIL</li>
+                </ul>
+            </section>
+
+            <section id="assessment" class="assessment">
+                <img
+                    src={recoveryImage}
+                    alt="A business team ready to reopen"
+                    loading="lazy"
+                />
+
+                <div class="assessment-overlay"></div>
+
+                <div class="assessment-content">
+                    <p class="eyebrow">
+                        RESKUAI RECOVERY ASSESSMENT
+                    </p>
+
+                    <h2>
+                        LET'S BEGIN<br/>
+                        <em>YOUR NEXT CHAPTER.</em>
+                    </h2>
+
+                    <p>
+                        Complete the Business Impact &amp;
+                        Recovery Assessment to record
+                        your situation and recovery priorities.
+                    </p>
+
+                    <template lwc:if={hasSurveyUrl}>
+                        <a
+                            href={surveyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="primary"
+                        >
+                            START RECOVERY ASSESSMENT ↗
+                        </a>
+                    </template>
+
+                    <template lwc:else>
+                        <p class="configuration-notice">
+                            Assessment link awaiting configuration.
+                        </p>
+                    </template>
+
+                    <p class="disclaimer">
+                        Submitting an assessment does not
+                        guarantee funding or recovery assistance.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <a class="brand" href="/" aria-label="ReskuAI Home">
+                <img
+                    src={logoUrl}
+                    alt="ReskuAI — Recover, Rebuild, Thrive"
+                    class="brand-logo"
+                />
+            </a>
+
+            <p>ASSESS. RECOVER. THRIVE.</p>
+
+            <small>© 2026 RESKUAI</small>
+        </footer>
+    </div>
+</template>

@@ -1,0 +1,26 @@
+<template>
+    <lightning-combobox class="desktop" label={label} name={name}
+        value={value} options={options} placeholder={placeholder}
+        required={required} disabled={disabled} dropdown-alignment="auto"
+        onchange={handleChange}></lightning-combobox>
+    <div class="mobile slds-form-element">
+        <label class="slds-form-element__label" for="native-select">
+            <template lwc:if={required}><abbr class="slds-required" title="required">*</abbr></template>{label}
+        </label>
+        <div class="slds-form-element__control">
+            <select id="native-select" class="slds-select" name={name}
+                disabled={disabled} required={required} title={selectedLabel}
+                aria-describedby="selected-label" onchange={handleChange}>
+                <template lwc:if={hasPlaceholder}>
+                    <option value="" disabled selected={placeholderSelected}>{placeholder}</option>
+                </template>
+                <template for:each={nativeOptions} for:item="option">
+                    <option key={option.key} value={option.value} selected={option.selected}>{option.label}</option>
+                </template>
+            </select>
+        </div>
+    </div>
+    <div id="selected-label" class="selected-label">
+        <template lwc:if={longSelection}>{selectedLabel}</template>
+    </div>
+</template>

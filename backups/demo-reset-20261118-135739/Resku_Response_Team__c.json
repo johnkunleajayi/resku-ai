@@ -1,0 +1,46 @@
+﻿{
+    "records":  [
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Response_Team__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Response_Team__c/a1Saj00000Gp0ZREAZ"
+                                       },
+                        "Id":  "a1Saj00000Gp0ZREAZ",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "ReskuAI Flood Response Team",
+                        "CreatedDate":  "2026-11-16T14:42:05.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T09:31:15.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T09:31:15.000+0000",
+                        "LastViewedDate":  "2026-11-18T09:31:15.000+0000",
+                        "LastReferencedDate":  "2026-11-18T09:31:15.000+0000",
+                        "Availability__c":  "Available",
+                        "Operating_Area__c":  "Nationwide, Nigeria",
+                        "Team_Type__c":  "Flood Response"
+                    },
+                    {
+                        "attributes":  {
+                                           "type":  "Resku_Response_Team__c",
+                                           "url":  "/services/data/v68.0/sobjects/Resku_Response_Team__c/a1Saj00000GtuefEAB"
+                                       },
+                        "Id":  "a1Saj00000GtuefEAB",
+                        "OwnerId":  "005aj00000hEZTNAA4",
+                        "IsDeleted":  false,
+                        "Name":  "ReskuAI Fire Response Team",
+                        "CreatedDate":  "2026-11-18T08:38:17.000+0000",
+                        "CreatedById":  "005aj00000hEZTNAA4",
+                        "LastModifiedDate":  "2026-11-18T08:38:17.000+0000",
+                        "LastModifiedById":  "005aj00000hEZTNAA4",
+                        "SystemModstamp":  "2026-11-18T08:38:17.000+0000",
+                        "LastViewedDate":  null,
+                        "LastReferencedDate":  null,
+                        "Availability__c":  "Available",
+                        "Operating_Area__c":  "Nationwide, Nigeria",
+                        "Team_Type__c":  "Fire Response"
+                    }
+                ],
+    "totalSize":  2,
+    "done":  true
+}

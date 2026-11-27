@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+  <classAccesses><apexClass>ReskuAgentforceAssessments</apexClass><enabled>true</enabled></classAccesses>
+  <classAccesses><apexClass>ReskuAgentforceProgress</apexClass><enabled>true</enabled></classAccesses>
+  <fieldPermissions><editable>false</editable><field>Resku_Affected_Business__c.Business_Location__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Affected_Business__c.Estimated_Loss__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Affected_Business__c.Incident__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Affected_Business__c.Recovery_Status__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Additional_Recovery_Support__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Affected_Business__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Assessment_Status__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Assistance_Received__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Assistance_Urgency__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Business_Interruption_Days__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Damage_Description__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Damage_Types__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Estimated_Recovery_Cost__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Immediate_Needs__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Incident__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Assessment__c.Recovery_Challenges__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Affected_Business__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Assistance_Type__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Assistance_Value__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Evidence_Reference__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Outstanding_Needs__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Progress_Notes__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Recorded_At__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Recorded_By__c</field><readable>true</readable></fieldPermissions>
+  <fieldPermissions><editable>false</editable><field>Resku_Recovery_Progress__c.Recovery_Stage__c</field><readable>true</readable></fieldPermissions>
+  <hasActivationRequired>false</hasActivationRequired>
+  <label>ReskuAI Recovery Intelligence Read Only</label>
+  <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Resku_Affected_Business__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+  <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Resku_Recovery_Assessment__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+  <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Resku_Recovery_Progress__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+</PermissionSet>
